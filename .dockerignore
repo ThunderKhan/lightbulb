@@ -12,7 +12,7 @@
 !runtime/**
 # Do not send test fixtures/scripts to the image context.
 runtime/tests/
-runtime/smoke.mjs
+runtime/smoke*.mjs
 **/.env*
 **/node_modules/
 **/.next/
