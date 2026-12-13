@@ -1,18 +1,7 @@
 ---
 version: alpha
 name: Lightbulb
-description: Calm, curious, visually expressive AI learning space. Ocean blue establishes focus, mist blue creates breathing room, and vivid orange signals illumination and meaningful action. Initial design direction; incomplete tokens are deliberately deferred.
-omitted:
-  - section: typography
-    reason: Font families, type scale and weights are not yet selected.
-  - section: spacing
-    reason: Grid, spacing scale and responsive layout rules require approval.
-  - section: rounded
-    reason: Corner radii and shape hierarchy require approval.
-  - section: motion
-    reason: Interaction states are identified in prose; timings and easing are not yet approved.
-  - section: components
-    reason: Component recipes will be defined after foundational choices and screen studies.
+description: An editorial learning studio with a living source of light. Calm ocean-blue structure, mist-blue breathing room, orange moments of insight, and precision scientific visuals.
 colors:
   primary: "#01598C"
   secondary: "#A9CEE7"
@@ -23,240 +12,505 @@ colors:
   ink: "#102B3B"
   background: "#F2FAFF"
   surface: "#E3EDF2"
+  white: "#FFFFFF"
   blue-900: "#01598C"
   blue-700: "#226F9B"
   blue-500: "#5791B3"
   blue-300: "#A9CEE7"
   blue-100: "#E3EDF2"
   blue-50: "#F2FAFF"
+  primary-hover: "#226F9B"
+  primary-pressed: "#00456E"
+  accent-hover: "#F77D45"
+  accent-pressed: "#F76926"
+  light:
+    surface: "#F2FAFF"
+    surface-raised: "#FFFFFF"
+    surface-muted: "#E3EDF2"
+    on-surface: "#102B3B"
+    on-surface-muted: "#466579"
+    border: "#C3D8E4"
+    control-border: "#66879B"
+    focus: "#01598C"
+    link: "#01598C"
+    success: "#176744"
+    success-surface: "#E6F4EC"
+    warning: "#795000"
+    warning-surface: "#FFF1D5"
+    danger: "#A92A35"
+    danger-surface: "#FDECEF"
+    info: "#01598C"
+    info-surface: "#E3EDF2"
+  dark:
+    surface: "#0C1E2B"
+    surface-raised: "#142E3E"
+    surface-muted: "#1D3B4D"
+    on-surface: "#E9F4FA"
+    on-surface-muted: "#A9CEE7"
+    border: "#34566A"
+    control-border: "#7497AC"
+    focus: "#A9CEE7"
+    link: "#A9CEE7"
+    success: "#9DE0B8"
+    success-surface: "#193C32"
+    warning: "#FFD38A"
+    warning-surface: "#48341D"
+    danger: "#FFB6BD"
+    danger-surface: "#492A34"
+    info: "#A9CEE7"
+    info-surface: "#1D3B4D"
+  orb-core: "#FFF4D9"
+  orb-mid: "#FFB077"
+  orb-edge: "#F76926"
+typography:
+  display:
+    fontFamily: Manrope
+    fontSize: 64px
+    fontWeight: 700
+    lineHeight: 1.06
+    letterSpacing: "-0.04em"
+  headline-lg:
+    fontFamily: Manrope
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.03em"
+  headline-md:
+    fontFamily: Manrope
+    fontSize: 32px
+    fontWeight: 650
+    lineHeight: 1.2
+    letterSpacing: "-0.025em"
+  headline-sm:
+    fontFamily: Manrope
+    fontSize: 24px
+    fontWeight: 650
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: Manrope
+    fontSize: 20px
+    fontWeight: 650
+    lineHeight: 1.35
+  body-lg:
+    fontFamily: Source Sans 3
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.6
+  body-md:
+    fontFamily: Source Sans 3
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.55
+  body-sm:
+    fontFamily: Source Sans 3
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: Source Sans 3
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.3
+  caption:
+    fontFamily: Source Sans 3
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 1.5
+  code:
+    fontFamily: IBM Plex Mono
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.6
+  sm:
+    display:
+      fontFamily: Manrope
+      fontSize: 40px
+      fontWeight: 700
+      lineHeight: 1.1
+      letterSpacing: "-0.03em"
+    headline-lg:
+      fontFamily: Manrope
+      fontSize: 32px
+      fontWeight: 700
+      lineHeight: 1.2
+      letterSpacing: "-0.025em"
+spacing:
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 24px
+  xl: 32px
+  2xl: 48px
+  3xl: 64px
+  4xl: 96px
+  5xl: 128px
+  control: 44px
+  content-max: 1200px
+  sm:
+    columns: 4
+    margin: 16px
+    gutter: 16px
+  md:
+    columns: 8
+    margin: 24px
+    gutter: 24px
+  lg:
+    columns: 12
+    margin: 32px
+    gutter: 24px
+rounded:
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  full: 9999px
+motion:
+  feedback:
+    duration: 120ms
+    timingFunction: ease-out
+  standard:
+    duration: 180ms
+    timingFunction: "cubic-bezier(0.2, 0, 0, 1)"
+  panel:
+    duration: 240ms
+    timingFunction: "cubic-bezier(0.2, 0, 0, 1)"
+  reveal:
+    duration: 320ms
+    timingFunction: ease-out
+  orb-state:
+    duration: 280ms
+    timingFunction: ease-in-out
+  orb-idle:
+    duration: 4200ms
+    timingFunction: ease-in-out
+  aha:
+    duration: 650ms
+    timingFunction: ease-out
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    padding: "12px 16px"
+    height: "{spacing.control}"
+  button-accent:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    padding: "12px 16px"
+    height: "{spacing.control}"
+  button-secondary:
+    backgroundColor: "{colors.light.surface-raised}"
+    textColor: "{colors.primary}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    padding: "12px 16px"
+    height: "{spacing.control}"
+  input:
+    backgroundColor: "{colors.light.surface-raised}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: "12px"
+    height: "{spacing.control}"
+  card:
+    backgroundColor: "{colors.light.surface-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  canvas:
+    backgroundColor: "{colors.light.surface-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.md}"
+  dialog:
+    backgroundColor: "{colors.light.surface-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
 ---
 
 # LIGHTBULB — DESIGN
 
-**Revision:** 0.1 · 2026-12-13  
-**Status:** Initial design foundation; core palette selected, supporting system proposed.  
+**Revision:** 0.2 · 2026-12-13  
+**Status:** Design direction and implementation rules selected under delegated design authority; visual assets, rendered prototypes and code not yet implemented or validated.  
 **Product context:** [IDEA.md](./IDEA.md)
 
-This file is the canonical working design reference for Lightbulb. It records the design decisions made so far, not a completed brand book, approved screen design, PRD, or implementation plan. YAML tokens are machine-readable; prose gives meaning, restrictions, decision status and intent. Supporting tokens are provisional until approved. Do not interpret a populated token as proof that it is implemented.
+This is the canonical design reference. It follows Google's alpha DESIGN.md structure. Use the token values and the application rules together. Do not mistake a specified component for a shipped feature. Product scope is governed by the idea and subsequent product specifications.
 
 ## Overview
 
-Lightbulb helps students understand difficult concepts by speaking to an AI educator, exploring live visualizations, and testing their own reasoning. Its guiding metaphor is the moment an idea clicks.
+**Design concept: The Light Studio.** An editorial scientific notebook meets a modern, voice-led learning studio. A quiet environment makes room for an orange living lightbulb and a canvas where ideas become tangible.
 
-The experience should feel like a quiet, modern learning studio with an intelligent source of light at its center: approachable enough to invite questions, precise enough to communicate scientific concepts, and distinctive enough to recognize without the wordmark.
+**Name:** Lightbulb. **Tagline:** Make it click. **Positioning:** A debugger for human understanding.
 
-**Product name:** Lightbulb  
-**Working tagline:** Make it click.  
-**Product positioning:** A debugger for human understanding.
+Lightbulb is for students who want difficult ideas to make sense. It should feel calm, curious, technically precise, approachable, and grown-up. Not a cartoon tutoring app, a corporate admin dashboard, a generic AI chat clone, or a neon sci-fi interface.
 
-Design objectives:
+The visual hierarchy follows three priorities: the learner's question, the experiment that helps answer it, and the tutor's guidance. When the experiment is active, the canvas takes priority over the avatar and chat. A single signature visual device — orange light against deep ocean blue — carries the brand rather than a collection of competing motifs.
 
-- Make the learner's question and the interactive explanation the center of attention.
-- Convey curiosity, clarity, warmth and intellectual confidence, not institutional clutter or a generic AI chatbot.
-- Preserve a recognizable visual identity across landing page, classroom, knowledge map, mobile experiences, pitch deck and promotional material.
-- Give priority to actual product demonstrations and educational content over decorative imagery.
-- Keep the visual identity independent; references are sources of principles, not assets or layouts to copy.
+Across web, mobile, pitch and social graphics, maintain the same color roles, typographic character, diagram language and identity. Adapt layout to the medium, not the other way around. Use genuine demonstrations, scientific illustrations and product screenshots instead of invented testimonials or decorative stock imagery.
 
-The selected color inspiration is the Instagram palette screenshot supplied on December 13, attributed to @pierredelcourr (Paceform example). Its original sporting context is not our brand; only the three specified colors are carried into Lightbulb. The two supplied design videos, How-to-design-your-site.mp4 and Fibonacci-sequence-to-make-your-color-palette-Comm.mp4, were previously studied visually. Their audio has not been independently transcribed. Their useful methods are recorded below as our interpretation.
+The user-selected Instagram palette (Paceform example, @pierredelcourr) is our color reference, not a layout or asset to copy. The supplied site-design and Fibonacci-palette videos were studied visually earlier; audio was not independently transcribed. Their principles inspired the functional color scale and design rhythm, not compulsory mathematical rules.
 
 ## Colors
 
-### Core palette — selected
+### Core palette — preserved exactly
 
-| Role | Name | HEX | Meaning and intended usage |
+| Role | Name | HEX | Purpose |
 | --- | --- | --- | --- |
-| Primary | Ocean Blue | #01598C | Focus, confidence and structure. Navigation, brand wordmark exploration, selected controls, standard primary actions and classroom framing. |
-| Secondary | Mist Blue | #A9CEE7 | Calm and spaciousness. Supporting backgrounds, quieter panels and nonessential decorative boundaries. |
-| Accent | Vivid Orange | #F76926 | Illumination, curiosity and discovery. The living lightbulb, selected high-priority actions and meaningful moments of attention. |
+| Primary | Ocean Blue | #01598C | Structure, focus, navigation, default primary action |
+| Secondary | Mist Blue | #A9CEE7 | Quiet supporting surfaces, selected backgrounds, diagrams |
+| Accent | Vivid Orange | #F76926 | Living lightbulb, a singular focal learning action, insight |
+| Supporting ink | Deep Ink | #102B3B | Readable text on light surfaces and orange |
+| Background | Studio White | #F2FAFF | Main light canvas and breathing room |
 
-This user-selected three-color palette replaces the earlier single-color Electric Amber (#FFBF00) proposal. Do not reintroduce Electric Amber as a competing brand color without a new decision.
+Blue defines the environment; orange defines the light. The earlier Electric Amber #FFBF00 proposal is superseded. Never introduce purple or generic blue-to-purple gradients as decoration. Orange is not a universal warning color.
 
-Blue defines the environment; orange defines the light. Accent orange should not be spread across every card, heading and icon. Use one primary action per decision context: ocean blue is the default action treatment, while vivid orange may be reserved for the singular focal action where it reinforces the illumination metaphor. This role split is provisional and will be refined with the CTA system.
+Default to ocean blue for functional primary buttons. Use orange only for the main learning invitation on landing, a pivotal experiment action if justified, and the bulb itself. Never put multiple orange CTAs side by side. Text on orange is deep ink. On dark theme, the default primary action can use mist blue with deep ink for adequate differentiation from the surrounding surface.
 
-### Functional blue scale — proposed
+### Supporting scale
 
-The website design video inspired a six-shade functional scale. These values were proposed in our prior palette study; numbering is a local convention, not a standard Tailwind scale or a claim of mathematically uniform perceptual intervals.
-
-| Token | HEX | Proposed function |
+| Shade | HEX | Use |
 | --- | --- | --- |
-| blue-900 | #01598C | Main actions, strong brand surfaces |
-| blue-700 | #226F9B | Interactive and hover-state candidate |
-| blue-500 | #5791B3 | Illustrations and nonessential icon accents |
-| blue-300 | #A9CEE7 | Secondary surfaces and decorative borders |
-| blue-100 | #E3EDF2 | Quiet panel and card surfaces |
-| blue-50 | #F2FAFF | Main light-mode background |
+| 900 | #01598C | Main brand surface and action |
+| 700 | #226F9B | Blue hover |
+| 500 | #5791B3 | Illustrative marks; no normal-sized ink text on this shade |
+| 300 | #A9CEE7 | Supporting surfaces |
+| 100 | #E3EDF2 | Muted panel |
+| 50 | #F2FAFF | Main background |
 
-Supporting ink #102B3B and white #FFFFFF provide contrasting text treatments. The final neutral scale, essential control borders, focus rings, disabled states, visited links and dark theme remain undecided. Decorative borders are not automatically suitable as functional control outlines.
+The six-shade scale is retained from v0.1; numbers are local labels, not a standard Tailwind palette. Fibonacci HSV exploration used 55% saturation, 89% value, 5% background saturation and a 144-degree hue offset; earlier illustrative swatches #66B5E3, #0F5E8C, #F2FAFF and #E36683 are exploratory only. The pink accent is rejected in favor of the selected orange. No claim of mathematically uniform shade spacing is made.
 
-### Fibonacci exploration — not the normative palette
+Use 60–30–10 (light / blue / orange) as a rough marketing composition heuristic, not a pixel-count rule. A working classroom can be predominantly white or dark ink with only one orange focal point.
 
-The second video uses the Fibonacci sequence as a creative HSV palette heuristic: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. Our previous study used saturation 55%, value 89%, background saturation 5%, and a 144-degree hue offset from the ocean blue hue (approximately 202 degrees). Exploratory swatches previously presented were #66B5E3, #0F5E8C, #F2FAFF and #E36683. They were illustrative, not a validated exact derivation; the resulting pink accent conflicts with the selected orange.
+### Theme roles and semantics
 
-We will keep the Instagram palette as the source of truth. Fibonacci relationships may inspire supporting shades or future layout proportions, but must not be mistaken for an accessibility guarantee or a compulsory mathematical design law. The exact generation formula, color space and perceptual consistency can be investigated if we automate shade production later.
+Light theme is the default. Dark theme is a documented alternative, not a requirement to implement before the core experience. Use grouped light/dark semantic surface and text tokens, not CSS inversion. Follow system preference with an explicit persistent user override when both modes exist. Keep the orange orb stable across themes; adjust halo opacity rather than changing its brand hue.
 
-### Color distribution — proposed
+Use success green only for demonstrated outcomes, warning ochre for caution, danger red for errors, and info blue for explanatory notices. Pair each with text and an icon. On knowledge maps use labels and shapes as well as color. Do not encode correctness using red/green alone.
 
-Use the 60–30–10 heuristic as a compositional starting point, not a strict pixel-count requirement:
+Decorative borders are not functional control borders. Use control-border tokens for inputs, graph controls and other essential boundaries. Use a visible 2px focus ring with a 2px gap; choose dark or light focus color according to surface, and use a contrasting separator if needed. Do not remove native focus without replacement.
 
-- Approximately 60% light surfaces and breathing space.
-- Approximately 30% blue structural and secondary elements.
-- Approximately 10% orange focal accents.
+### Contrast audit
 
-A classroom, marketing page, chart and pitch slide need not share identical proportions. The task, content hierarchy and legibility determine the final balance.
+Calculated WCAG sRGB ratios for opaque solid pairs:
 
-### Contrast constraints
+| Pair | Ratio | Result |
+| --- | ---: | --- |
+| White / ocean blue | 7.48:1 | Normal text pass |
+| White / blue-700 | 5.50:1 | Normal text pass |
+| Ink / orange | 4.89:1 | Normal text pass |
+| Ink / orange hover | 5.57:1 | Normal text pass |
+| White / orange | 3.00:1 | Normal text fail |
+| Ink / blue-500 | 4.27:1 | Normal text fail |
+| Ink / studio white | 13.90:1 | Normal text pass |
+| Muted text / studio white | 5.85:1 | Normal text pass |
+| Muted text / light muted surface | 5.20:1 | Normal text pass |
+| Light control border / white | 3.82:1 | Non-text boundary pass |
+| Light control border / studio white | 3.61:1 | Non-text boundary pass |
+| Dark on-surface / dark raised | 12.61:1 | Normal text pass |
+| Dark muted text / dark raised | 8.50:1 | Normal text pass |
+| Dark control border / dark raised | 4.54:1 | Non-text boundary pass |
+| Light success / success surface | 6.05:1 | Normal text pass |
+| Light warning / warning surface | 6.35:1 | Normal text pass |
+| Light danger / danger surface | 6.00:1 | Normal text pass |
+| Light info / info surface | 6.29:1 | Normal text pass |
 
-Ratios below were calculated using WCAG sRGB relative luminance for solid, opaque color pairs, rounded to two decimal places. They do not establish full WCAG compliance; actual component states and backgrounds must also be tested.
-
-| Foreground | Background | Ratio | Normal text (4.5:1) |
-| --- | --- | ---: | --- |
-| #FFFFFF | #01598C | 7.48:1 | Pass |
-| #FFFFFF | #226F9B | 5.50:1 | Pass |
-| #102B3B | #F76926 | 4.89:1 | Pass |
-| #FFFFFF | #F76926 | 3.00:1 | Fail |
-| #102B3B | #5791B3 | 4.27:1 | Fail |
-| #01598C | #A9CEE7 | 4.51:1 | Pass, little margin |
-| #102B3B | #F2FAFF | 13.90:1 | Pass |
-
-Use dark ink, not white, for normal-sized text on orange. Do not use the medium blue as a normal-text background with the proposed ink; choose another validated pair. Prefer ink for text on mist blue rather than relying on the marginal ocean-blue pairing. Text over the orb's glow must sit on a stable, contrasting surface or outside the glow.
-
-Separate semantic colors (success, warning, danger, info) from brand hues. Orange must not become the only visual indicator of an error or warning. Semantic token values remain open. Include labels, icons or patterns in addition to color, especially in graphs and knowledge maps.
+Do not darken orange on press if that makes ink fail contrast; retain orange and use a small positional response instead. The contrast audit is partial, not full WCAG conformance. Validate every actual foreground/background, chart mark, focus state, overlay and theme pairing in implementation. Target WCAG 2.2 AA. Design touch targets at least 44px square as our own stronger usability baseline.
 
 ## Typography
 
-**Open.** Font family, display/body relationship, numerical and mathematical typography, code font, responsive type scale, weights, line heights and letter spacing have not been selected.
+Typography is the visual voice; type scale is the hierarchy of text sizes. Use **Manrope** for headlines and identity, **Source Sans 3** for interface and teaching text, and **IBM Plex Mono** only for code, units where alignment matters, numerical readouts and technical identifiers. Use Noto Sans Devanagari or a suitable system fallback for Hindi. For equations, prefer accessible math rendering (e.g. KaTeX with MathML) rather than relying on glyph availability in display fonts.
 
-Desired qualities: approachable, highly legible, contemporary and capable of showing scientific notation clearly. Test mathematical symbols, captions, long explanations, Hindi/Devanagari fallback, and code before deciding. Avoid treating a typeface used by a reference brand as a default choice for Lightbulb.
+The combination balances a geometric, confident brand voice with a reading-friendly learning interface. The heading font is not forced onto long explanations. These are selected candidates; verify font licensing and glyph coverage before bundling.
+
+| Role | Desktop size | Weight | Application |
+| --- | ---: | ---: | --- |
+| Display | 64px | 700 | Marketing hero only; 40px mobile |
+| Headline large | 40px | 700 | Major page title; 32px mobile |
+| Headline medium | 32px | 650 | Section title |
+| Headline small | 24px | 650 | Learning topic |
+| Title | 20px | 650 | Panel title |
+| Body large | 18px | 400 | Main learning explanations |
+| Body | 16px | 400 | Default UI and reading |
+| Body small | 14px | 400 | Supporting text |
+| Label | 14px | 600 | Buttons and controls |
+| Caption | 12px | 500 | Supplemental metadata only |
+| Code | 13px | 400 | Code and technical readouts |
+
+Use rem equivalents in CSS to support browser font settings. Aim for 55–75 characters per line in long explanations; never shrink main text to fit a card. Sentence case, restrained bold, left-aligned prose. No uppercase paragraphs or tiny tracked labels as decoration. Use tabular numerals for changing measurements, timers and data tables. Load only required font subsets and weights, prefer WOFF2 and font-display swap; lazy-load mono/Devanagari where appropriate. Test at 200% zoom. Wordmark rules below.
 
 ## Layout
 
-**Open.** The shared grid, max widths, breakpoints, spacing scale and screen compositions are not approved.
+Use a consistent 4px micro-grid with an 8px base rhythm: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128px. This is selected for predictable component sizing; Fibonacci remains an inspiration for composition, not a rule for every margin.
 
-Current direction: use generous breathing room, a clear hierarchy, and focus attention on the learner's active task. The Living Canvas should be the focal workspace during a visual lesson; keep essential voice, text and accessibility controls reachable without covering the simulation. Avoid nested card walls and unnecessary dashboards.
+| Viewport | Grid | Outer margin | Gutter |
+| --- | ---: | ---: | ---: |
+| 320–639px | 4 columns | 16px | 16px |
+| 640–1023px | 8 columns | 24px | 24px |
+| 1024px and above | 12 columns | 32px | 24px |
 
-The prior exploratory mockup used a pale background, an ocean-blue teaching stage with the orange lightbulb, mist-blue supporting surfaces and a focal orange action. This illustrates the palette, not a final landing page or classroom layout.
+Marketing max content width 1200px; reading column about 65ch; classroom may use available width beyond marketing max. Avoid horizontal page scroll at 320px; large graphs may offer an explicitly scrollable or zoomable region. Use safe-area insets for bottom controls.
 
-Fibonacci spacing, a conventional 4/8px scale and alternative grid approaches can be compared during the next design pass. Do not introduce an arbitrary spacing system as an approved decision.
+### Landing page composition
+
+A compact navigation bar (64px desktop, 56px mobile) with symbol/wordmark and one learning CTA. Editorial hero: large, clear statement and a real product visual or labelled concept preview, not six feature badges. Desktop use a roughly 5/7-column copy/demo split; mobile stack copy then visual. Use 96px section rhythm desktop, 48px mobile, with 24–32px internal gaps. Lead with a concrete learning problem and the prediction/experiment/understanding loop. Then demonstrate capability, explain how it works and offer one final action. No fabricated statistics, logos or testimonials. Avoid promotional copy for unimplemented meeting integrations.
+
+### Classroom composition
+
+A distraction-free workspace, not a generic dashboard. Compact header with topic, back/exit, session status. Before a visual opens, the bulb and prompt are central. When an experiment opens, prioritize Living Canvas: desktop main 8–9 columns and guidance 3–4 columns (roughly 70/30); side rail can collapse. Keep tutor visible as a compact orb and text status, not a huge face. Put lesson controls in a stable bottom bar: microphone, text input, optional camera, captions and end session. Never let sticky controls cover content or focused elements. Provide clear pause/interrupt and retry controls.
+
+Mobile: single-column canvas, compact teacher state, collapsible transcript/guidance, persistent reachable controls. Keep actual parameter controls directly accessible. Do not reproduce a desktop side rail at unreadable scale. Use orientation-friendly resizing and preserve a student's experiment state across viewport changes.
+
+### Knowledge DNA composition
+
+One focused concept map with a textual list alternative; reveal evidence and next practice in a detail panel rather than placing many charts around it. Three states — not yet assessed, practicing, demonstrated — should be visible as words and distinct shapes. Do not invent percentages or equate completion with mastery. Landing, classroom and map are design targets, not confirmed route or MVP scope.
 
 ## Elevation & Depth
 
-**Open.** Shadows, borders, elevation levels, surface hierarchy and dark-mode treatments require design exploration.
+Three levels: base (studio background), raised (white or dark raised surface), floating (menus, popovers, dialogs). Prefer tonal separation, one-pixel borders and whitespace. No shadow on every panel.
 
-Prefer clarity and tonal separation over decorative depth. The lightbulb's glow is an intentional visual expression of illumination; it is not permission to place arbitrary gradients, bloom, glass effects or glow on all UI elements.
+Proposed CSS recipes: subtle floating shadow 0 8px 24px rgba(16,43,59,0.10); modal shadow 0 16px 48px rgba(16,43,59,0.16); modal scrim rgba(12,30,43,0.48). Dark floating layers rely on border and tonal distinction as well. Verify actual composited contrast.
+
+The lightbulb is the deliberate exception: a soft local halo gives a sense of light. No glassmorphism or glowing panel borders. Keep graphs and text away from low-contrast glow. Never use ornamental gradients as generic backgrounds.
 
 ## Shapes
 
-The living lightbulb is the central visual concept, selected by the user: a luminous reactive orb forming the bulb's glass portion with a recognizable short metallic screw base beneath it. The orb should carry the personality; no human-like avatar is needed.
+### Identity construction
 
-The original design exploration described a simplified, friendly, slightly futuristic shape rather than a photorealistic bulb. In the chosen palette, its glow is orange (with restrained warm highlights), and the base may explore neutral or mist-blue metallic treatments. The exact silhouette, proportions, filament treatment, highlights, base finish, wordmark and favicon have not been designed or approved.
+Wordmark: lowercase **lightbulb**, Manrope 700, tracking -0.04em, no forced punctuation. The logo direction is a simple lightbulb symbol: a near-circular luminous chamber with a short, slightly tapered screw base, three diagonal or horizontal thread lines and a rounded terminal. Use a 24-unit construction grid: circle center (12,9), radius 7; neck about 7 units wide; base from y16 to y21; terminal to y23. Refine optically at small sizes. This is a geometry brief, not a completed logo asset.
 
-Corner-radius scale, button geometry, cards, iconography and illustration system are open.
+Use symbol plus wordmark horizontally, symbol on its own for favicon/avatar, and a solid monochrome fallback for tiny sizes and print. Default symbol orange on ocean or dark ink for brand treatments, ocean on light where needed; wordmark ocean on light, white on dark. Check mark recognition at 16, 24 and 32px. Reserve clear space at least half the bulb diameter around combined lockup. Never stretch, rotate, outline arbitrarily, or reuse another product's marks.
+
+The reactive avatar is the dimensional/moving relative of this symbol, not the logo itself. Orb diameter to base height approximately 5:2; keep the base visually coherent and attached. Use luminous white-warm center, orange edge, restrained outer glow, cool metallic/mist threads. No eyes, cartoon mouth, human face or stock avatar. The glow is driven by state and actual audio. Use simple flat variants in low-performance mode.
+
+### Component geometry and iconography
+
+8px radius for buttons and inputs, 16px for panels/dialogs, 24px for an intentional hero stage only, 4px for small marks, full rounding only for circular avatar/status or a genuine pill control. No rounded rectangle inside another rounded rectangle unless containment has meaning.
+
+Use Lucide line icons, 20px normal, 16px compact metadata, 24px key controls, consistent 1.75–2px strokes. Always label ambiguous or important actions. Do not mix unrelated icon packs. Illustrations should resemble scientific notebook diagrams: precise lines, minimal fills, readable units and restrained orange annotations.
 
 ## Motion & Micro-interaction
 
-The lightbulb is reactive, not a static icon. Its motion should convey real session events and actual voice activity.
+Use 120ms feedback, 180ms normal transitions, 240ms panel changes, 320ms restrained entrance, 280ms orb state transition. Prefer opacity/transform for lightweight animation; never animate every element on initial load. Micro-interactions are required where actions have a state change, not decorative movement. No blocking page-transition choreography.
 
-| State | Proposed behavior |
-| --- | --- |
-| Idle | Soft illumination and subtle breathing; gentle floating motion if appropriate. |
-| Listening | Focused glow, restrained waveform or responsive pulse. |
-| Thinking | Internal shimmer or slow movement indicating a real pending operation. |
-| Explaining | Glow and halo responding to actual speech amplitude. |
-| Aha | Brief warm brightening when a learner demonstrates understanding. |
-| Needs clarification | Softer, slower visual treatment while the teacher asks a clarifying question. |
+### Living Lightbulb behavior
 
-These are interface states, not inferred emotions or medical/psychological diagnoses. The aha event should follow observable learning evidence rather than a fabricated success signal.
+| State | Behavior | Trigger |
+| --- | --- | --- |
+| Idle | 4.2s gentle breath; small glow/scale change | Ready, no active speech |
+| Listening | Focused glow and subtle waveform; label Listening | Mic active and permitted |
+| Thinking | Slow internal shimmer, stable silhouette | Actual pending response/tool |
+| Explaining | Audio-amplitude-driven halo, captions | Actual output audio playback |
+| Aha | One 650ms warm illumination, no strobe | Validated learning evidence |
+| Needs clarification | Reduced intensity, question label | Tutor asks for clarification |
+| Muted/disconnected/error | Stable dimmed state and explicit text/action | Real session status |
 
-Implementation candidates from ideation: SVG, CSS, Canvas, Web Audio and optional lightweight Three.js. No paid avatar service is needed for this visual identity. Animation timing, easing, amplitude mapping, interruption transitions and performance budgets remain open.
+Use audio analyser RMS/envelope smoothing for a stable reaction; target bounded scale 1.00–1.06 and opacity rather than a large bouncing object. Stop animation when idle/offscreen or when tab hidden where appropriate. Interrupting speech should stop playback and immediately reflect listening/ready state. Don't fake waveform data or show thinking while nothing is running.
 
-Motion elsewhere should explain a state change, confirm an action or preserve spatial continuity. Provide reduced-motion behavior, avoid aggressive flashing, and pair meaningful visual states with accessible text or audio. The lightbulb can move without requiring the rest of the interface to be constantly animated.
+Use reduced-motion mode: remove breathing, particle and spatial animations; change static glow/state text, and avoid flashes. Cap visual intensity changes; no rapid bright flashes. Convey all meaningful states without relying on animation.
+
+### Other micro-interactions
+
+Buttons show hover, keyboard focus and pressed feedback (translate at most 1px, no layout shift); no exaggerated spring effects. Controls update the actual simulation immediately when supported. Changing a parameter highlights the affected plotted element briefly; preserve axes and scale unless necessary. When loading, preserve space, show truthful status and allow cancellation where supported. Respect keyboard focus through panel transitions.
+
+Implementation target: smooth on a low-memory laptop and modest phone, avoid unnecessary WebGL, prefer SVG/Canvas/CSS, pause offscreen work and measure actual frame rate. Target 60fps where feasible; provide simpler mode instead of promising measured performance.
 
 ## Voice & Content Strategy
 
-Working voice: curious, patient, direct and clear. Address the learner as a participant, not a passive consumer. Ask precise questions, invite predictions, acknowledge uncertainty, and explain the evidence behind a concept.
+Curious, precise, warm, direct. Address students as participants. Prefer concrete action labels and one question at a time. Ask what the learner predicts, demonstrate what happens, and ask them to explain. Separate evidence from hypotheses. Do not claim to read minds, guarantee learning gains or diagnose the person.
 
-Do not imply that the system can read a learner's mind or guarantee mastery. Keep the distinction between a possible misconception and a confirmed answer. Use concise control labels. Avoid fabricated testimonials, unsupported claims of learning gains, generic AI marketing language and excessive celebratory copy.
+Working marketing headline: **Make it click.** Supporting line: "Talk it through. See it happen. Understand why." Session invitation: "What would you like to understand?" Use plain student-facing labels rather than internal feature names where clarity wins. Error example: "Your microphone is unavailable. Try again or type your question." Keep the student's work when recoverable. Use explicit labels for listening, thinking, speaking, disconnected and muted states. Never imply the camera/mic is off if it is on.
 
-Working phrases from ideation include "Make it click", "Curiosity starts here" and "What would you like to understand?" These are candidate copy, not a finalized content library.
+English first; Hindi support when available, with natural script and font fallback, not fixed-width containers that truncate translations. Provide text alternative and accessible captions. Avoid filler, fake testimonials, generic AI marketing and excessive celebration.
 
 ## Components
 
-The following are intended product surfaces, not finalized component recipes or a claim of current implementation.
+Machine-readable recipes above are light-theme defaults. For dark mode substitute the corresponding semantic colors; primary becomes mist blue with ink, secondary uses dark raised surface with mist text, accent stays orange with ink. Test all theme and state combinations. Do not create CSS from raw hex scattered across components.
 
-| Component / surface | Design responsibility |
+| Component | Recipe and behavior |
 | --- | --- |
-| Reactive Lightbulb | Distinctive orb and screw-base identity; communicates listening, thinking and speaking. |
-| Living Canvas | Main visual experiment, graph or simulation workspace with clear parameter controls. |
-| Mind Debugger | Conversational diagnosis, predictions, experimental results and transfer checks. |
-| Knowledge DNA | Understandable learning evidence and concept relationships, not opaque scores. |
-| Conversation controls | Voice/text input, captions, microphone/camera permissions and session status. |
-| Navigation and actions | Clear route hierarchy, selected states and a singular focal action. |
-| Landing page | Show the real learning mechanism and a credible route to start learning. |
+| Primary button | Ocean fill, white label, 8px radius, 44px minimum height; hover blue-700, press dark blue. One per decision context. |
+| Accent button | Orange fill, ink label, same geometry; lighter orange hover, same orange pressed with 1px response. Reserved for focal learning action. |
+| Secondary button | Raised surface, ocean label, functional border; hover muted surface; no competition with primary. |
+| Tertiary / icon button | Transparent with text/icon, 44px target; show quiet surface on hover; accessible name and focus ring. |
+| Destructive action | Danger semantic treatment, explicit verb, confirm only consequential irreversible actions. |
+| Text input | 44px min, persistent label, 12px padding, control border, helper/error text linked to input; placeholder is not label. |
+| Card/panel | 16px radius, 24px padding desktop / 16px mobile, subtle border or tone; no shadow unless floating. |
+| Dialog/sheet | Clear title, focus trap, Escape where safe, restore focus, preserve work, responsive width; 16px radius desktop. |
+| Navigation | Clear active label and indicator; no invisible hover-only interaction. |
+| Status / notice | Semantic text and icon; concise action if needed, no color-only status. |
+| Orb | SVG/CSS/Canvas visual, actual state-driven voice reaction, visible text fallback. |
+| Living Canvas | White/raised experiment surface, labelled axes, units, legend, accessible parameter controls, reset and textual explanation. Orange for active variable/trajectory, blue for reference. Different line styles and markers. |
+| Mind Debugger | Question → prediction → experiment → explanation → transfer check. Present one prompt at a time; no opaque score or unverified certainty. |
+| Knowledge DNA | Labelled node and edge shapes, state legend, readable detail/evidence, list alternative; no decorative force graph if it impedes comprehension. |
+| Transcript | 16–18px readable text, speaker identification, timestamps only when useful; never force scroll while learner is reading earlier text. |
+| Session controls | Stable mic, text, captions, optional camera, stop/end. Show actual mic state; permission denial has text fallback. |
 
-Future recipes should reference named tokens rather than hardcoded literals. Define default, hover, active, focus, disabled, loading, error, empty and relevant success states. Include mobile and keyboard behavior. Graphs should communicate units, axes, legends and assumptions where relevant; no fabricated output or meaningless chart decoration.
+All interactive components must define default, hover, focus-visible, active, disabled, pending, error and success where relevant. Disabled is genuinely noninteractive; maintain readable explanation of why. Loading labels communicate action, prevent accidental duplicates and preserve dimensions. Empty states explain what is missing and provide one useful next action. Errors identify what happened, preserve inputs and give a recovery path. Success should describe the actual outcome. Never use a spinner as the sole long-running status.
 
-Detailed CTA variants, controls, cards, forms, dialogs, chart style, canvas layout and component inventory are open. Do not copy a reference brand's component geometry or existing product screen as an unapproved design.
+### Scientific visualization rules
+
+Real units and axes, correct scaling, visible assumptions, accessible legend and text summary. Graphs are instructional tools, not decorative backgrounds. Never change numerical outcomes for aesthetics. Use deterministic simulation output where possible. Use line style/marker differences rather than color alone. Give draggable or pointer-only controls a keyboard and numeric-input equivalent. Show prior prediction and observed outcome clearly when educationally relevant. A video-conference screen share is not automatically an interactive canvas for participants.
 
 ## Do's and Don'ts
 
-### Do
+- Read this file and IDEA.md before generating any UI. Use semantic tokens, then reusable recipes, then screen composition. Never silently change the core palette.
+- Build an independent visual identity. Preserve accurate provenance and obtain rights to any third-party code/assets. Do not copy a reference site's visuals or misrepresent authorship.
+- Lead with learning content, real outcomes and one clear action. Avoid dashboard clutter, card walls, redundant badges, meaningless graphs and fake social proof.
+- No generic AI gradients, indiscriminate orange, excessive border radii, giant avatars obscuring experiments, low-contrast text, decorative animation or false status signals.
+- Prioritize real states, micro-interactions, readable captions, keyboard controls, touch access, focus and reduced motion. Aim for WCAG 2.2 AA, but do not assert compliance before testing.
+- Use the same visual vocabulary across landing, classroom, mobile, decks and social content. Medium-specific variations should not redefine the identity.
+- Keep rendering lightweight. Avoid importing full animation/3D libraries for effects achievable in CSS or SVG.
+- Update DESIGN.md when decisions change; preserve history and distinguish implemented, specified and unverified work.
 
-- Read this file and IDEA.md before generating or changing any Lightbulb UI.
-- Treat core colors as selected and other values as provisional unless explicitly marked approved.
-- Use named tokens consistently. Change the canonical token rather than inventing local variants.
-- Explain design choices in terms of learning, accessibility, hierarchy and the Lightbulb metaphor.
-- Design for a real student's task; remove elements that do not help that task.
-- Use purposeful micro-interactions, including keyboard and reduced-motion alternatives.
-- Check text contrast, focus visibility, responsive behavior and actual interaction states.
-- Maintain real attribution and independently establish rights to any third-party assets or code.
-- Update this document when a design decision is approved; record what changed and why.
+### Agent workflow
 
-### Don't
+Before editing a screen: read the design document and product context; identify the student's main task; use the defined roles/tokens; choose the minimum required components; implement real interaction states; inspect desktop/mobile screenshots and keyboard flow; check contrast and reduced motion; remove unnecessary decoration; report remaining defects. No agent should treat a generic screenshot or design trend as authority over the selected system.
 
-- Do not revert to the previous amber-only concept or introduce unrelated brand hues.
-- Do not make the entire product a blue/purple gradient AI template.
-- Do not use white normal text on vivid orange, or dark ink normal text on blue-500.
-- Do not use color alone to represent comprehension, errors or live session state.
-- Do not add decorative cards, badges, shadows, particles or animations just to fill space.
-- Do not simulate interaction when a feature is not actually functional; label concept illustrations.
-- Do not invent finalized typography, spacing, radii, motion timings or component recipes to fill gaps in this file.
-- Do not treat this design draft as permission to change application code or define new product scope.
+Future design skills should reference this file rather than copy its tokens. Suggested skill boundaries: landing page (editorial copy and evidence), application/classroom (task and state), motion (audio-driven and interaction state), mobile (responsive controls and safe areas), presentations/social/video (brand consistency and medium-specific hierarchy). These are specifications for later skill files, not installed skills.
 
-### Agent workflow and cross-medium consistency
-
-This document is the shared design contract. Future landing-page, application, mobile, motion, slide and promotional design skills should explicitly read it and add only medium-specific instructions. A landing page should prioritize the product proposition and demonstration; a classroom should prioritize learning controls; a slide should communicate one coherent point; a social graphic should stay legible at small sizes. The same brand values apply without forcing identical layouts.
-
-Google's DESIGN.md format provides UI tokens and prose; cross-medium rules here are our local extension in prose, not a claim that the specification directly exports slide or video designs.
-
-Once remaining values are approved, validate the document with Google's CLI, for example from the repo root:
+Use Google's CLI for lint and export when setting up the build:
 
     npx @google/design.md lint docs/DESIGN.md
     npx @google/design.md export --format css-tailwind docs/DESIGN.md
 
-The current app uses Tailwind v4; inspect its existing theme and integration points before adopting generated CSS. These commands are reference workflow steps, not yet executed. A later task may wire agent instructions to this file, establish a token-export process, and add isolated component examples and visual regression checks. No such skills, build integration or UI changes are included in this commit.
+Inspect Tailwind v4 integration before adopting output. Do not overwrite existing theme files blindly. Use semantic CSS variables mapped to light/dark theme groups. Verify schema/CLI version and generated output. No build integration or CLI execution is claimed by this document.
 
-### Current build state and open decisions
+### Cross-medium rules
+
+Pitch decks: 16:9, one claim per slide, large typography, diagrams grounded in product functionality, ocean/white base and orange focal point. Social: recognizable mark, high-contrast short headline, one product insight, enough safe area for crops. Promo video: show real interactions, short purposeful motion, captions; no simulated functionality presented as shipped. Print/small sizes: solid symbol, no reliance on glow. Use these as starting art-direction constraints, not finalized assets.
+
+### Validation checklist before visual acceptance
+
+1. Verify palette and typography tokens load, font licenses and Hindi/math glyph coverage; ensure no layout shift from font loading.
+2. Review landing and classroom at 320, 390, 768, 1024 and 1440px. Test long labels, text zoom, keyboard focus and no clipped controls.
+3. Inspect default/hover/focus/disabled/loading/error states in both themes where implemented. Use automated accessibility checks plus manual keyboard and screen-reader checks.
+4. Test mic/camera denied, silent audio, interruption, network failure, reconnect and reduced motion. Verify orb reaction tracks actual audio and state.
+5. Check graphs with keyboard, screen-reader textual alternatives, real numerical results and visible units; ensure no data lost during resize.
+6. Measure performance on constrained devices: animation smoothness, responsiveness, startup payload and unnecessary rerenders. No claimed benchmark until measured.
+7. Compare against this document and remove ornamental clutter. Capture reference screenshots and establish visual regression tests after implementation.
+
+### Decision record and remaining work
 
 | Item | Status |
 | --- | --- |
-| Product name and lightbulb-orb direction | Selected |
-| Ocean Blue, Mist Blue, Vivid Orange | Selected |
-| Functional shade scale, supporting ink/surfaces | Proposed |
-| 60–30–10 distribution | Proposed |
-| Solid-color contrast checks | Calculated for listed pairs |
-| Logo, wordmark, exact orb geometry and asset set | Open |
-| Typography and type scale | Open |
-| Spacing, grids, breakpoints and responsive layouts | Open |
-| Elevation, radius, icon and illustration system | Open |
-| Semantic colors, full neutral scale, dark mode | Open |
-| Motion timing, easing and audio-reactivity implementation | Open |
-| CTA hierarchy, components and interaction states | Open |
-| Design references and visual benchmark selection | Open |
-| Landing page, classroom and mobile screen compositions | Open |
-| Design skills, generated tokens, accessibility and visual testing | Open |
-| Application redesign | Not started by this documentation task |
+| Three core colors and reactive lightbulb concept | User-selected; unchanged |
+| Supporting palette, semantic colors and dark theme | Specified in v0.2; verify actual component contrast |
+| Typography, spacing, radius, elevation, icons | Selected in v0.2 by delegated design judgment |
+| Logo/wordmark geometry, motion and component rules | Specified; assets and prototypes still to create |
+| Landing, classroom, knowledge-map layout | Design direction specified; rendered screen review pending |
+| Design skills and token integration | Workflow specified; files/build integration pending |
+| Google CLI validation and accessibility testing | Pending execution |
+| Application redesign | Not performed in this documentation task |
+| Trademark/name clearance and font/asset license verification | Pending |
 
-Suggested next decision: typography and wordmark direction, followed by layout/spacing, shape/depth, semantic colors and component/motion recipes. This is a proposed sequence, not a commitment to unapproved design values.
+The user delegated remaining design choices rather than requesting separate approvals. The chosen style is editorial learning studio, Manrope + Source Sans 3, structured responsive grid, restrained tonal surfaces, orange focal light, real state-driven motion and optional dark theme. These decisions can be refined after testing rendered screens. No claim of quantified 500x quality improvement is made.
 
 ### Research references and scope
 
@@ -271,6 +525,10 @@ Suggested next decision: typography and wordmark direction, followed by layout/s
 
 The references inform the process, not Lightbulb's final appearance. All remaining visual decisions will be made deliberately for Lightbulb.
 
+
+Additional references: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for contrast, keyboard access, focus, reflow and target-size guidance. Candidate font sources: [Manrope](https://fonts.google.com/specimen/Manrope), [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3), [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), [Noto Sans Devanagari](https://fonts.google.com/noto/specimen/Noto+Sans+Devanagari). Verify licenses when acquiring assets.
+
 ### Revision log
 
-- 2026-12-13 — v0.1: recorded the selected palette, provisional color scale and color roles, reactive lightbulb identity, accessibility constraints, design philosophy, agent workflow, references and unresolved decisions. No application code changed.
+- 2026-12-13 — v0.1: initial selected palette, supporting scale, reactive bulb, philosophy and open questions.
+- 2026-12-13 — v0.2: preserved the brand palette; selected typography, spatial system, semantic light/dark colors, shapes, wordmark construction, motion, component recipes, screen direction and acceptance checks. Documentation only.
