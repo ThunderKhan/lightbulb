@@ -12,7 +12,7 @@ const ready = await request("/api/ready");
 assert.equal(ready.status, expectNotReady ? 503 : 200);
 assert.deepEqual(await ready.json(), { status: expectNotReady ? "not_ready" : "ready" });
 const legacy = ["children", "heygen/token", "learning-plans", "progress", "recall/bot",
-  "recall/webhook", "search", "session", "session/summary", "tutor/plan", "tutor/respond", "zoom/token"];
+  "recall/webhook", "search", "session/summary", "tutor/plan", "zoom/token"];
 for (const path of legacy) {
   for (const method of ["GET", "POST", "PATCH"]) {
     assert.equal((await request("/api/" + path, method)).status, 404, method + " " + path);

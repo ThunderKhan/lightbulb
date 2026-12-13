@@ -29,6 +29,10 @@ services:
       target: app
     environment:
       DATABASE_URL: postgresql://lightbulb:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/lightbulb
+      APP_ORIGIN: ${APP_ORIGIN:-http://127.0.0.1:3000}
+      LIGHTBULB_AI_ENABLED: ${LIGHTBULB_AI_ENABLED:-false}
+      LIGHTBULB_TEXT_MODEL: ${LIGHTBULB_TEXT_MODEL:-}
+      GOOGLE_GENERATIVE_AI_API_KEY: ${GOOGLE_GENERATIVE_AI_API_KEY:-}
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:

@@ -10,9 +10,9 @@ function routes(directory) {
   });
 }
 
-test("only the independent health and readiness API handlers exist in active app", () => {
+test("only explicitly listed independent API handlers exist in active app", () => {
   assert.deepEqual(routes("app/api").filter(p => p.endsWith("/route.ts")).sort(),
-    ["app/api/health/route.ts", "app/api/ready/route.ts"]);
+    ["app/api/health/route.ts", "app/api/ready/route.ts", "app/api/session/[id]/route.ts", "app/api/session/route.ts", "app/api/tutor/respond/route.ts"]);
 });
 
 test("reference folders do not enter root TypeScript include", () => {

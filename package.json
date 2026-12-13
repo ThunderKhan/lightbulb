@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "db:migrate": "node --env-file-if-exists=.env runtime/migrate.mjs",
     "check": "pnpm lint && pnpm typecheck",
-    "test:runtime": "node --test runtime/tests/*.test.mjs",
+    "test:runtime": "node --experimental-strip-types --test runtime/tests/*.test.mjs",
     "test:smoke": "node runtime/smoke.mjs"
   },
   "dependencies": {
