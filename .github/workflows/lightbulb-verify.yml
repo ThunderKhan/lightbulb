@@ -1,0 +1,57 @@
+name: Lightbulb integration checks
+on:
+  push:
+    branches: ["lb/mvp-integration"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lightbulb-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Frozen install
+        run: |
+          npm install -g pnpm@10.29.3
+          pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test:runtime
+      - run: pnpm check
+      - name: Start isolated Docker project without provider keys
+        run: |
+          printf 'POSTGRES_PASSWORD=%s\nAPP_ORIGIN=http://127.0.0.1:3000\nLIGHTBULB_AI_ENABLED=false\n' "$(openssl rand -hex 32)" > .env
+          docker compose config --quiet
+          docker compose up --build -d
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000/api/ready; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: node runtime/smoke.mjs && node runtime/smoke-lessons.mjs
+      - name: Verify restart persistence and DB outage
+        run: |
+          before=$(docker compose exec -T db psql -U lightbulb -d lightbulb -Atc "SELECT created_at FROM lightbulb_runtime WHERE id=1")
+          test -n "$before"
+          docker compose down
+          docker compose up -d
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000/api/ready; then break; fi
+            sleep 2
+          done
+          after=$(docker compose exec -T db psql -U lightbulb -d lightbulb -Atc "SELECT created_at FROM lightbulb_runtime WHERE id=1")
+          test "$before" = "$after"
+          node runtime/smoke.mjs
+          docker compose stop db
+          node runtime/smoke.mjs --expect-not-ready
+      - name: Logs on failure
+        if: failure()
+        run: docker compose ps -a; docker compose logs --tail 150
+      - name: Tear down disposable CI database
+        if: always()
+        run: docker compose down -v

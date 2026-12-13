@@ -14,7 +14,7 @@ COPY runtime ./runtime
 RUN pnpm check && pnpm build
 
 FROM deps AS migration
-COPY --chown=node:node runtime/migrate.mjs ./runtime/migrate.mjs
+COPY --chown=node:node runtime/migrate.mjs runtime/cleanup.mjs ./runtime/
 COPY --chown=node:node runtime/migrations ./runtime/migrations
 USER node
 CMD ["node", "runtime/migrate.mjs"]

@@ -34,3 +34,8 @@ test("both lessons enforce prediction, experiment, explanation, transfer, retry 
     assert.equal(reduceLesson(s,{type:"retry"}),null);
   }
 });
+test("early end is honest and cannot skip prediction by retry",()=>{
+  const s=reduceLesson(initialLesson("free-fall"),{type:"end"});
+  assert.equal(s.phase,"review");assert.equal(evidence(s).demonstrated,false);
+  assert.equal(evidence(s).transferred,"Not assessed");assert.equal(reduceLesson(s,{type:"retry"}),null);
+});

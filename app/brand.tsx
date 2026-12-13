@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function Bulb({ state = "idle" }: { state?: "idle" | "listening" | "thinking" | "speaking" }) {
+export function Bulb({ state = "idle" }: { state?: "idle" | "listening" | "thinking" | "speaking" | "aha" }) {
   return <svg className={"bulb " + state} viewBox="0 0 160 184" role="img" aria-label={"Lightbulb: " + state}>
     <defs><radialGradient id="warm-light"><stop stopColor="#fff4d9"/><stop offset=".45" stopColor="#ffb077"/><stop offset="1" stopColor="#f76926"/></radialGradient></defs>
     <circle className="halo" cx="80" cy="70" r="67" fill="#f76926" opacity=".14"/>

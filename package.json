@@ -11,7 +11,8 @@
     "db:migrate": "node --env-file-if-exists=.env runtime/migrate.mjs",
     "check": "pnpm lint && pnpm typecheck",
     "test:runtime": "node --experimental-strip-types --test runtime/tests/*.test.mjs",
-    "test:smoke": "node runtime/smoke.mjs"
+    "test:smoke": "node runtime/smoke.mjs",
+    "db:cleanup": "node --env-file-if-exists=.env runtime/cleanup.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.44",

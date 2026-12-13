@@ -14,6 +14,7 @@ export function useVoice(onText:(text:string)=>void,onError:(message:string)=>vo
   const utterance=useRef<SpeechSynthesisUtterance|null>(null);
   function stopSpeech(){utterance.current=null;if("speechSynthesis" in window)window.speechSynthesis.cancel();setSpeaking(false);}
   function stopMic(){recognition.current?.stop();}
+  function cancelMic(){const mic=recognition.current;recognition.current=null;mic?.abort();setListening(false);}
   function toggleMic(){
     if(listening){stopMic();return;}
     stopSpeech();
@@ -32,9 +33,10 @@ export function useVoice(onText:(text:string)=>void,onError:(message:string)=>vo
     if(!("speechSynthesis" in window)||!text.trim()){onError("Speech playback unavailable.");return;}
     const u=new SpeechSynthesisUtterance(text);utterance.current=u;u.lang="en-IN";
     u.onstart=()=>{if(utterance.current===u)setSpeaking(true);};
-    u.onend=u.onerror=()=>{if(utterance.current===u){utterance.current=null;setSpeaking(false);}};
+    u.onend=()=>{if(utterance.current===u){utterance.current=null;setSpeaking(false);}};
+    u.onerror=()=>{if(utterance.current===u){utterance.current=null;setSpeaking(false);onError("Speech playback unavailable.");}};
     window.speechSynthesis.speak(u);
   }
   useEffect(()=>()=>{recognition.current?.abort();recognition.current=null;utterance.current=null;if("speechSynthesis" in window)window.speechSynthesis.cancel();},[]);
-  return {listening,speaking,toggleMic,stopMic,speak,stopSpeech};
+  return {listening,speaking,toggleMic,cancelMic,speak,stopSpeech};
 }

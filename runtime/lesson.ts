@@ -2,8 +2,13 @@ export type Topic = "free-fall" | "gradient-descent";
 export type Parameters = { massA: number; massB: number; height: number; rate: number; x: number; steps: number };
 export type Phase = "reason" | "predict" | "experiment" | "explain" | "transfer" | "review";
 export type Lesson = { topic: Topic; phase: Phase; parameters: Parameters; prediction: number | null; transfer: number | null; attempts: number; reasoning: string; explanation: string };
-export type Action = { type: "reason" | "explain"; text: string } | { type: "predict" | "transfer"; answer: number } | { type: "set"; parameters: Parameters } | { type: "reset" | "observe" | "retry" };
+export type Action = { type: "reason" | "explain"; text: string } | { type: "predict" | "transfer"; answer: number } | { type: "set"; parameters: Parameters } | { type: "reset" | "observe" | "retry" | "end" };
 export const defaults: Parameters = { massA: 1, massB: 10, height: 19.62, rate: .2, x: 3, steps: 8 };
+export const parameterSpecs = {
+  massA: ["Mass A (kg)", .1, 100, .1], massB: ["Mass B (kg)", .1, 100, .1],
+  height: ["Height (m)", 0, 100, .01], rate: ["Learning rate η", 0, 1.5, .05],
+  x: ["Initial x", -5, 5, .1], steps: ["Steps", 1, 20, 1],
+} as const;
 export const topics = {
   "free-fall": {
     title: "Do heavier objects fall faster?",
@@ -34,8 +39,7 @@ export function initialLesson(topic: Topic): Lesson {
   return { topic, phase: "reason", parameters: { ...defaults }, prediction: null, transfer: null, attempts: 0, reasoning: "", explanation: "" };
 }
 export function validParameters(p: Parameters): boolean {
-  const bounds = { massA: [.1,100], massB: [.1,100], height: [0,100], rate: [0,1.5], x: [-5,5], steps: [1,20] };
-  return !!p && Object.keys(p).length === 6 && Object.entries(bounds).every(([key,[min,max]]) => {
+  return !!p && Object.keys(p).length === 6 && Object.entries(parameterSpecs).every(([key,[,min,max]]) => {
     const v = p[key as keyof Parameters];
     return typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
   }) && Number.isInteger(p.steps);
@@ -64,7 +68,8 @@ export function reduceLesson(s: Lesson, a: Action): Lesson | null {
     return { ...s, explanation: a.text.trim(), phase: "transfer" };
   if (a.type === "transfer" && s.phase === "transfer" && Number.isInteger(a.answer) && a.answer >= 0 && a.answer < 3)
     return { ...s, transfer: a.answer, attempts: s.attempts + 1, phase: "review" };
-  if (a.type === "retry" && s.phase === "review" && s.transfer !== topics[s.topic].transferCorrect && s.attempts < 5)
+  if (a.type === "end" && s.phase !== "review") return { ...s, phase: "review" };
+  if (a.type === "retry" && s.phase === "review" && s.transfer !== null && s.transfer !== topics[s.topic].transferCorrect && s.attempts < 5)
     return { ...s, transfer: null, phase: "experiment" };
   return null;
 }

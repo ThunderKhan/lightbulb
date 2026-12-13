@@ -21,7 +21,7 @@ export function sameOrigin(request: Request) {
 }
 // Limit actual bytes, not merely caller-provided Content-Length.
 export async function body(request: Request): Promise<unknown> {
-  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json") || !request.body)
+  if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json" || !request.body)
     throw new Error("Expected JSON");
   const reader = request.body.getReader();
   const decoder = new TextDecoder();
@@ -43,4 +43,11 @@ export function allowCreate() {
   const now = Date.now();
   if (now - windowStart >= 60000) { windowStart = now; requests = 0; }
   return ++requests <= 30;
+}
+
+let hourStart=0, aiCalls=0;
+export function allowAI() {
+  const now=Date.now();
+  if(now-hourStart>=3600000){hourStart=now;aiCalls=0;}
+  return ++aiCalls<=30;
 }
