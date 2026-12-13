@@ -25,4 +25,4 @@ Only after verifying free quota and provider privacy terms, set GOOGLE_GENERATIV
 
 ## Verification
 
-pnpm install --frozen-lockfile --ignore-scripts; pnpm check; pnpm test:runtime; pnpm build (host), plus Docker smoke commands above. [GitHub Actions](https://github.com/ThunderKhan/lightbulb/actions/runs/49117847435) tests local-only environment. Host fallback: docker compose -f compose.yaml -f compose.dev.yaml up -d db; run migration after DB healthy; configure DATABASE_URL in .env with loopback and same password; pnpm dev. Only use the independent runtime/migrations. See [deployment](docs/DEPLOYMENT.md).
+pnpm install --frozen-lockfile --ignore-scripts; pnpm check; pnpm test:runtime; pnpm build (host), plus Docker smoke commands above. [Corrective GitHub Actions](https://github.com/ThunderKhan/lightbulb/actions/runs/49118189808) tests local-only environment. Host fallback: docker compose -f compose.yaml -f compose.dev.yaml up -d db; run migration after DB healthy; configure DATABASE_URL in .env with loopback and same password; pnpm dev. Only use the independent runtime/migrations. See [deployment](docs/DEPLOYMENT.md).
