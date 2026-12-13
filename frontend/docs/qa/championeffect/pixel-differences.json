@@ -1,0 +1,50 @@
+[
+  {
+    "size": "1440x900",
+    "pixels": 10813,
+    "percent": 0.8343364197530864,
+    "limitation": "Independent capture timing; role/chat animation phases differ. Measures layout plus state differences, not fidelity alone."
+  },
+  {
+    "size": "1920x1080",
+    "pixels": 11296,
+    "percent": 0.5447530864197531,
+    "limitation": "Independent capture timing; role/chat animation phases differ. Measures layout plus state differences, not fidelity alone."
+  },
+  {
+    "size": "1280x800",
+    "pixels": 8417,
+    "percent": 0.82197265625,
+    "limitation": "Independent capture timing; role/chat animation phases differ. Measures layout plus state differences, not fidelity alone."
+  },
+  {
+    "size": "1024x768",
+    "pixels": 10990,
+    "percent": 1.3974507649739583,
+    "limitation": "Independent capture timing; role/chat animation phases differ. Measures layout plus state differences, not fidelity alone."
+  },
+  {
+    "size": "768x1024",
+    "pixels": 10874,
+    "percent": 1.3827006022135417,
+    "limitation": "Independent capture timing; role/chat animation phases differ. Measures layout plus state differences, not fidelity alone."
+  },
+  {
+    "size": "390x844",
+    "pixels": 4522,
+    "percent": 1.3737999756957102,
+    "limitation": "Independent capture timing; role/chat animation phases differ. Measures layout plus state differences, not fidelity alone."
+  },
+  {
+    "size": "375x812",
+    "pixels": 3587,
+    "percent": 1.1779967159277505,
+    "limitation": "Independent capture timing; role/chat animation phases differ. Measures layout plus state differences, not fidelity alone."
+  },
+  {
+    "size": "320x844",
+    "pixels": 3242,
+    "percent": 1.2003850710900474,
+    "limitation": "Independent capture timing; role/chat animation phases differ. Measures layout plus state differences, not fidelity alone."
+  }
+]

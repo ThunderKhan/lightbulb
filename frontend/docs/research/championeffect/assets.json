@@ -1,0 +1,93 @@
+[
+  {
+    "url": "https://championeffect.com/#inline-svg-0",
+    "local": "/sites/championeffect/inline-0.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "inline-flex items-center gap-[0.5em] font-brand font-extrabold tracking-[-0.03em] text-ink text-[19px] text-[19px] sm:text-[22px]"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-1",
+    "local": "/sites/championeffect/inline-1.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": ""
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-2",
+    "local": "/sites/championeffect/inline-2.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": ""
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-3",
+    "local": "/sites/championeffect/inline-3.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "coachLanding_av__zFOVX coachLanding_coachAv__a367E"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-4",
+    "local": "/sites/championeffect/inline-4.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "coachLanding_av__zFOVX coachLanding_coachAv__a367E"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-5",
+    "local": "/sites/championeffect/inline-5.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "coachLanding_av__zFOVX coachLanding_coachAv__a367E"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-6",
+    "local": "/sites/championeffect/inline-6.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "coachLanding_av__zFOVX coachLanding_coachAv__a367E"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-7",
+    "local": "/sites/championeffect/inline-7.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "coachLanding_speakerCoach__T0LV4"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-8",
+    "local": "/sites/championeffect/inline-8.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "coachLanding_ndisc__s7pS1"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-9",
+    "local": "/sites/championeffect/inline-9.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "coachLanding_av__zFOVX coachLanding_coachAv__a367E"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-10",
+    "local": "/sites/championeffect/inline-10.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "landing_li__y3rKH"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-11",
+    "local": "/sites/championeffect/inline-11.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "landing_li__y3rKH"
+  },
+  {
+    "url": "https://championeffect.com/#inline-svg-12",
+    "local": "/sites/championeffect/inline-12.svg",
+    "type": "inline-svg",
+    "label": null,
+    "parent": "inline-flex items-center gap-[0.5em] font-brand font-extrabold tracking-[-0.03em] text-ink text-[19px] text-[17px] text-body"
+  }
+]

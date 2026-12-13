@@ -1,0 +1,273 @@
+{
+  "signIn": "Sign in",
+  "privacy": "Privacy",
+  "terms": "Terms",
+  "copyright": "© {year} ChampionEffect Inc.",
+  "coachLanding": {
+    "closing": "Ready to get started?",
+    "hero": {
+      "srHeading": "An AI coach for every sales rep, support agent, product manager, engineer, marketer and recruiter.",
+      "lead": "An AI coach for every",
+      "roles": {
+        "sales": "sales rep.",
+        "support": "support agent.",
+        "product": "product manager.",
+        "engineer": "engineer.",
+        "marketer": "marketer.",
+        "recruiter": "recruiter."
+      },
+      "sub": "Our coach helps everyone at your company with a new workflow, a new tool, or any creative use of AI. Coach suggestions are based on your company’s specific needs, the innovative work of your people, and the top industry use cases."
+    },
+    "chat": {
+      "label": "The coach answering three questions in a team chat: a sales rep, a support lead and a product manager.",
+      "workspace": "Northwind",
+      "channels": "Channels",
+      "chatList": "Chat",
+      "appName": "ChampionEffect",
+      "mention": "@ChampionEffect",
+      "channel": "# {channel}",
+      "teamsTitle": "{name}",
+      "messageSlack": "Message #{channel}",
+      "messageTeams": "Type a message",
+      "pickerLabel": "Chat app",
+      "withTeams": "With Teams",
+      "teams": "Teams",
+      "onSlack": "On Slack",
+      "slack": "Slack",
+      "callCoach": "📞 Call the Coach",
+      "conversations": {
+        "sales": {
+          "channel": "sales",
+          "name": "Sales",
+          "asker": "Marco Ruiz",
+          "time": "9:41 AM",
+          "preview": "Marco: how do I automate my…",
+          "question": "how do I automate my sales outreach?",
+          "answer": "Got you! AWS’s sales team has AI write a briefing on every account before they reach out. Here’s how I’d do it for you at {company}:",
+          "steps": {
+            "s1": "Open your target list in the CRM",
+            "s2": "The CRM assistant researches each account",
+            "s3": "It drafts a first email with one real fact, and you send it"
+          }
+        },
+        "support": {
+          "channel": "support",
+          "name": "Support",
+          "asker": "Lena Park",
+          "time": "11:05 AM",
+          "preview": "Lena: our backlog doubled after…",
+          "question": "our backlog doubled after the launch. How do I get my team ahead of it?",
+          "answer": "Your coworker Ali got Billing’s backlog down this way: every morning an AI agent sorts the queue by urgency, drafts replies to the common tickets, and his team reviews them. I adapted it for Support, so it also flags launch issues for your product team:",
+          "steps": {
+            "s1": "Connect the help desk assistant to your queue",
+            "s2": "Each morning it sorts tickets and drafts the common replies",
+            "s3": "Your team reviews the drafts and takes the hard ones"
+          },
+          "credit": "Ali Hassan · Billing"
+        },
+        "product": {
+          "channel": "product",
+          "name": "Product",
+          "asker": "Nadia Karim",
+          "time": "2:30 PM",
+          "preview": "Nadia: everyone keeps telling me…",
+          "question": "everyone keeps telling me to use Gems. How do I actually set one up?",
+          "answer": "Easy! A Gem is your own assistant in Gemini. It remembers your instructions, so you never repeat them. Let’s make one for your weekly product update:",
+          "steps": {
+            "s1": "In Gemini, click New Gem",
+            "s2": "Paste your update template as its instructions",
+            "s3": "Add the roadmap doc, so it knows your plans"
+          },
+          "offer": "Want to do it together? Call me and I’ll walk you through it on your screen."
+        }
+      }
+    },
+    "walk": {
+      "heading": "Coach walks you through the work.",
+      "headingEm": "One step at a time.",
+      "label": "Marco and the coach talking on a call, Marco’s screen between them: the coach tells him each step and he does it.",
+      "marco": "Marco",
+      "nav": {
+        "home": "Home",
+        "lists": "Lists",
+        "accounts": "Accounts",
+        "reports": "Reports"
+      },
+      "listsTitle": "Lists",
+      "lists": {
+        "q4": "Q4 mid-market",
+        "renewals": "Renewals",
+        "partners": "Partners",
+        "events": "Conference leads"
+      },
+      "accounts": "{count, plural, one {# account} other {# accounts}}",
+      "accountRows": {
+        "acme": "Acme Corp",
+        "globex": "Globex",
+        "initech": "Initech"
+      },
+      "industries": {
+        "acme": "Logistics",
+        "globex": "Retail",
+        "initech": "Software"
+      },
+      "ask": "Ask assistant",
+      "placeholder": "Ask anything about this list…",
+      "typed": "Research each account and draft a first email.",
+      "send": "Send",
+      "draftsTitle": "42 drafts",
+      "review": "Review drafts",
+      "drafts": {
+        "acme": "Saw Acme opened two warehouses in Ohio this fall…",
+        "globex": "Congrats on the holiday launch. Teams your size…",
+        "initech": "Noticed you’re hiring six support engineers…",
+        "umbrella": "Your new pricing page caught our eye…"
+      },
+      "umbrella": "Umbrella",
+      "coach": "Coach",
+      "lines": {
+        "share": "Share your screen so I can show you how to automate your sales outreach!",
+        "ready": "Great, I am sharing my screen.",
+        "q4": "Open your Q4 list.",
+        "in": "Okay, I’m in.",
+        "ask": "Now click Ask assistant, top right.",
+        "box": "Ask it to research each account and draft an email.",
+        "likeThis": "Like this?",
+        "send": "Perfect. Send it.",
+        "wow": "Wow, 42 drafts already.",
+        "review": "Read a few before you send them, just to be safe.",
+        "thanks": "Got it. Thanks!"
+      }
+    },
+    "uses": {
+      "heading": "The best AI use cases",
+      "headingEm": "from the industry,",
+      "headingEnd": "for your job.",
+      "label": "Public AI use cases from well-known companies, by job",
+      "jobsLabel": "Your job",
+      "jobs": {
+        "all": "Every job",
+        "sales": "Sales",
+        "support": "Support",
+        "marketing": "Marketing",
+        "eng": "Engineering",
+        "hr": "HR"
+      },
+      "live": "Showing use cases for {job}.",
+      "pairs": {
+        "aws": {
+          "company": "AWS",
+          "useCase": "A briefing on every account before you reach out"
+        },
+        "klarna": {
+          "company": "Klarna",
+          "useCase": "Refunds and returns, handled end to end"
+        },
+        "stripe": {
+          "company": "Stripe",
+          "useCase": "A coding agent on every engineer’s laptop"
+        },
+        "zapier": {
+          "company": "Zapier",
+          "useCase": "Find where inbound leads drop off, every month"
+        },
+        "taisei": {
+          "company": "Taisei Corporation",
+          "useCase": "An AI rollout for the whole company, led by HR"
+        },
+        "randstad": {
+          "company": "Randstad",
+          "useCase": "Know which prospects to call, and when"
+        },
+        "nubank": {
+          "company": "Nubank",
+          "useCase": "A copilot that suggests the reply to every agent"
+        },
+        "datadog": {
+          "company": "Datadog",
+          "useCase": "Every pull request reviewed by AI"
+        },
+        "expedia": {
+          "company": "Expedia Group",
+          "useCase": "Content for a huge catalog, in the brand’s voice"
+        },
+        "amazonPharmacy": {
+          "company": "Amazon Pharmacy",
+          "useCase": "Instant answers from internal docs, mid-chat"
+        },
+        "morganStanley": {
+          "company": "Morgan Stanley",
+          "useCase": "Answers from the research library, mid-conversation"
+        },
+        "spotify": {
+          "company": "Spotify",
+          "useCase": "Code migrations across thousands of repos"
+        },
+        "coinbase": {
+          "company": "Coinbase",
+          "useCase": "Drafted replies that stay within compliance"
+        },
+        "siemens": {
+          "company": "Siemens",
+          "useCase": "Site search people can ask in plain language"
+        },
+        "jnj": {
+          "company": "Johnson & Johnson",
+          "useCase": "Career search that understands what people mean"
+        }
+      },
+      "pair": "{company}: {useCase}"
+    },
+    "loop": {
+      "heading": "You set the AI strategy.",
+      "headingEm": "The coach carries it out.",
+      "label": "The admin gives the coach needs, policies and priorities, and the coach tracks the adoption back to them. The coach gives everyone personalized coaching, and learns from coworkers.",
+      "admin": "Admin",
+      "coach": "Coach",
+      "everyone": "Everyone",
+      "needs": "needs, policies, priorities",
+      "tracking": "tracking the adoption",
+      "coaching": "personalized coaching",
+      "learnings": "learnings from coworkers"
+    },
+    "credit": {
+      "heading": "We learn from your coworkers.",
+      "headingEm": "And the recognition goes to them.",
+      "time": "Mon 9:00 AM",
+      "message": "Ali, the way you used AI to cut Billing’s backlog is helping other teams. Here’s how:",
+      "total": "12 people",
+      "teams": "in 3 teams",
+      "rows": {
+        "support": {
+          "team": "Support",
+          "what": "5 people clear their queue with it every morning"
+        },
+        "success": {
+          "team": "Customer Success",
+          "what": "4 people answer customers faster with it"
+        },
+        "sales": {
+          "team": "Sales",
+          "what": "3 reps answer billing questions with it"
+        }
+      }
+    }
+  },
+  "team": {
+    "heading": "The team",
+    "foundersLabel": "The founders",
+    "quote": "We believe in people. We believe in empowering people.",
+    "p1": "We are Kevin and Emre. We spent more than a decade at Cambly, reaching millions of learners. We taught them English, which empowered them in life and unlocked opportunities.",
+    "p2": "In this new era, we believe AI is the most transformative skill someone can learn. We're bringing our expertise into enterprises, to empower people to accelerate their careers and their company.",
+    "role": "Co-founder",
+    "kevin": {
+      "name": "Kevin",
+      "previously": "Previously Co-founder and CTO at Cambly"
+    },
+    "emre": {
+      "name": "Emre",
+      "previously": "Previously GTM Lead at Cambly"
+    },
+    "linkedin": "{name} on LinkedIn"
+  }
+}

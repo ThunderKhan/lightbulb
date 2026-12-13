@@ -1,0 +1,13 @@
+import {chromium} from '@playwright/test';
+import fs from 'node:fs/promises';
+const dir='docs/research/championeffect/access-refresh';
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+const page=await browser.newPage({ignoreHTTPSErrors:true,viewport:{width:1440,height:900}});
+const errors=[],failed=[],responses=[];page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>failed.push({url:r.url(),error:r.failure()?.errorText}));page.on('response',r=>responses.push({url:r.url(),status:r.status(),type:r.request().resourceType()}));
+const response=await page.goto('https://championeffect.com/',{waitUntil:'domcontentloaded',timeout:45000});
+await page.waitForTimeout(3500);await page.evaluate(()=>document.fonts.ready);
+await page.screenshot({path:dir+'/desktop-top.png'});
+const initial=await page.evaluate(()=>({title:document.title,text:document.body.innerText,headings:[...document.querySelectorAll('h1,h2,h3')].map(e=>e.innerText),images:[...document.images].map(i=>({src:i.currentSrc||i.src,width:i.naturalWidth,height:i.naturalHeight})),fonts:[...document.fonts].map(f=>({family:f.family,status:f.status})),scripts:[...document.scripts].map(s=>s.src).filter(Boolean),styles:[...document.styleSheets].map(s=>s.href).filter(Boolean),controls:[...document.querySelectorAll('button,[role="button"],select,a')].filter(e=>{let r=e.getBoundingClientRect();return r.width&&r.height}).map(e=>({tag:e.tagName,text:e.innerText,href:e.href,role:e.getAttribute('role')})).slice(0,80)}));
+for(let i=0;i<9;i++){await page.mouse.wheel(0,650);await page.waitForTimeout(250);}await page.screenshot({path:dir+'/scrolled.png'});
+let interaction={attempted:false};for(const label of ['Sales','Teams','Microsoft Teams','Support']){const target=page.getByText(label,{exact:true}).first();if(await target.count()){try{await target.scrollIntoViewIfNeeded();await target.click({timeout:3000});await page.waitForTimeout(500);interaction={attempted:true,label,url:page.url(),text:(await page.locator('body').innerText()).slice(0,1200)};await page.screenshot({path:dir+'/interaction.png'});break;}catch(e){interaction={attempted:true,label,error:e.message}}}}
+const report={status:response.status(),url:page.url(),initial,interaction,errors,failed,responses,hosts:[...new Set(responses.map(r=>new URL(r.url).host))]};await fs.writeFile(dir+'/access-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify({status:report.status,title:initial.title,textStart:initial.text.slice(0,1000),imageCount:initial.images.length,loadedImages:initial.images.filter(i=>i.width>0).length,fonts:initial.fonts,interaction,errors,failed,hosts:report.hosts},null,2));await browser.close();

@@ -1,0 +1,314 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "errors": [],
+    "overflow": false,
+    "sections": [
+      {
+        "id": "",
+        "y": 73,
+        "height": 941.1875
+      },
+      {
+        "id": "walk",
+        "y": 1014.1875,
+        "height": 951.6875
+      },
+      {
+        "id": "use-cases",
+        "y": 1965.875,
+        "height": 736.78125
+      },
+      {
+        "id": "strategy",
+        "y": 2702.65625,
+        "height": 821.6875
+      },
+      {
+        "id": "recognition",
+        "y": 3524.34375,
+        "height": 779.0625
+      },
+      {
+        "id": "why",
+        "y": 4303.40625,
+        "height": 636.875
+      }
+    ],
+    "broken": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "errors": [],
+    "overflow": false,
+    "sections": [
+      {
+        "id": "",
+        "y": 73,
+        "height": 941.1875
+      },
+      {
+        "id": "walk",
+        "y": 1014.1875,
+        "height": 951.6875
+      },
+      {
+        "id": "use-cases",
+        "y": 1965.875,
+        "height": 736.78125
+      },
+      {
+        "id": "strategy",
+        "y": 2702.65625,
+        "height": 821.6875
+      },
+      {
+        "id": "recognition",
+        "y": 3524.34375,
+        "height": 779.0625
+      },
+      {
+        "id": "why",
+        "y": 4303.40625,
+        "height": 676.46875
+      }
+    ],
+    "broken": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "errors": [],
+    "overflow": false,
+    "sections": [
+      {
+        "id": "",
+        "y": 73,
+        "height": 933.5
+      },
+      {
+        "id": "walk",
+        "y": 1006.5,
+        "height": 943.875
+      },
+      {
+        "id": "use-cases",
+        "y": 1950.375,
+        "height": 725.0625
+      },
+      {
+        "id": "strategy",
+        "y": 2675.4375,
+        "height": 813.875
+      },
+      {
+        "id": "recognition",
+        "y": 3489.3125,
+        "height": 771.25
+      },
+      {
+        "id": "why",
+        "y": 4260.5625,
+        "height": 606.578125
+      }
+    ],
+    "broken": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "errors": [],
+    "overflow": false,
+    "sections": [
+      {
+        "id": "",
+        "y": 73,
+        "height": 973.390625
+      },
+      {
+        "id": "walk",
+        "y": 1046.390625,
+        "height": 920.03125
+      },
+      {
+        "id": "use-cases",
+        "y": 1966.421875,
+        "height": 689.296875
+      },
+      {
+        "id": "strategy",
+        "y": 2655.71875,
+        "height": 809.875
+      },
+      {
+        "id": "recognition",
+        "y": 3465.59375,
+        "height": 747.40625
+      },
+      {
+        "id": "why",
+        "y": 4213,
+        "height": 601.546875
+      }
+    ],
+    "broken": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "errors": [],
+    "overflow": false,
+    "sections": [
+      {
+        "id": "",
+        "y": 73,
+        "height": 934.3125
+      },
+      {
+        "id": "walk",
+        "y": 1007.3125,
+        "height": 1056.5625
+      },
+      {
+        "id": "use-cases",
+        "y": 2063.875,
+        "height": 702.09375
+      },
+      {
+        "id": "strategy",
+        "y": 2765.96875,
+        "height": 786.40625
+      },
+      {
+        "id": "recognition",
+        "y": 3552.375,
+        "height": 723.9375
+      },
+      {
+        "id": "why",
+        "y": 4276.3125,
+        "height": 951.140625
+      }
+    ],
+    "broken": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "errors": [],
+    "overflow": false,
+    "sections": [
+      {
+        "id": "",
+        "y": 73,
+        "height": 1156.59375
+      },
+      {
+        "id": "walk",
+        "y": 1229.59375,
+        "height": 952.59375
+      },
+      {
+        "id": "use-cases",
+        "y": 2182.1875,
+        "height": 670.09375
+      },
+      {
+        "id": "strategy",
+        "y": 2852.28125,
+        "height": 627.0625
+      },
+      {
+        "id": "recognition",
+        "y": 3479.34375,
+        "height": 894.28125
+      },
+      {
+        "id": "why",
+        "y": 4373.625,
+        "height": 1055.53125
+      }
+    ],
+    "broken": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "errors": [],
+    "overflow": false,
+    "sections": [
+      {
+        "id": "",
+        "y": 73,
+        "height": 1205.390625
+      },
+      {
+        "id": "walk",
+        "y": 1278.390625,
+        "height": 952.59375
+      },
+      {
+        "id": "use-cases",
+        "y": 2230.984375,
+        "height": 670.09375
+      },
+      {
+        "id": "strategy",
+        "y": 2901.078125,
+        "height": 627.0625
+      },
+      {
+        "id": "recognition",
+        "y": 3528.140625,
+        "height": 894.28125
+      },
+      {
+        "id": "why",
+        "y": 4422.421875,
+        "height": 1038.5
+      }
+    ],
+    "broken": []
+  },
+  {
+    "width": 320,
+    "height": 844,
+    "errors": [],
+    "overflow": false,
+    "sections": [
+      {
+        "id": "",
+        "y": 73,
+        "height": 1397.828125
+      },
+      {
+        "id": "walk",
+        "y": 1470.828125,
+        "height": 952.59375
+      },
+      {
+        "id": "use-cases",
+        "y": 2423.421875,
+        "height": 718.09375
+      },
+      {
+        "id": "strategy",
+        "y": 3141.515625,
+        "height": 736.625
+      },
+      {
+        "id": "recognition",
+        "y": 3878.140625,
+        "height": 1043.59375
+      },
+      {
+        "id": "why",
+        "y": 4921.734375,
+        "height": 1100.140625
+      }
+    ],
+    "broken": []
+  }
+]

@@ -1,0 +1,23 @@
+import Link from "next/link";
+export function ChampionMark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={`ce-mark ${className}`}
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+    >
+      <path
+        fill="currentColor"
+        d="M81 4L93 16L81 28L69 16Z M50 21L62 33L50 45L38 33Z M19 38L31 50L19 62L7 50Z M81 38L93 50L81 62L69 50Z M50 55L62 67L50 79L38 67Z M81 72L93 84L81 96L69 84Z"
+      />
+    </svg>
+  );
+}
+export function Brand() {
+  return (
+    <Link href="/" className="ce-brand" aria-label="ChampionEffect study home">
+      <ChampionMark />
+      <span>ChampionEffect</span>
+    </Link>
+  );
+}
