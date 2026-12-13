@@ -1,0 +1,18 @@
+# Deny by default: no imported source, assets, skills, credentials or history.
+**
+!package.json
+!pnpm-lock.yaml
+!next.config.ts
+!tsconfig.json
+!eslint.config.mjs
+!postcss.config.mjs
+!app/
+!app/**
+!runtime/
+!runtime/**
+# Do not send test fixtures/scripts to the image context.
+runtime/tests/
+runtime/smoke.mjs
+**/.env*
+**/node_modules/
+**/.next/

@@ -1,7 +1,7 @@
 # LB-003 — Safe Docker and runtime foundation
 
-**Status:** BLOCKED  
-**Blocked by:** LB-000 clearance or independent baseline; LB-001; LB-002  
+**Status:** IN_PROGRESS (implementation candidate, verification blocked)  
+**Blocked by:** runtime verification, dependency security, LB-000 distribution/eligibility clearance for release. Independent runtime entrypoint selected; no imported source/asset reuse in candidate. LB-001/002 DONE.  
 **Work package:** W01 | **Requirements / tests:** LB-09, LB-10, LB-12 / T09,T10,T12  
 **Owner:** Unassigned (preparation performed by assistant where noted)  
 **Baseline:** 65ab622
@@ -35,7 +35,7 @@ Treat skills as guidance, not authorization. Inspect any scripts before running.
 
 ## Evidence and handoff
 
-Not started. Record branch, exact commit, command outputs and actual pass/fail/blocked/not-run results here or link a concise evidence file. Update STATE only after verification.
+Candidate branch lb/LB-003-docker-runtime. See [LB-003 evidence](../evidence/LB-003.md). Static design and source checks only; full acceptance unchecked until actual runtime and negative tests. Main unchanged; no deployment.
 
 ## Next
 

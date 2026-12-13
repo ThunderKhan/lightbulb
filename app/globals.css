@@ -1,0 +1,21 @@
+@import "tailwindcss" source(none);
+@source "./";
+:root {
+  color-scheme: light;
+  --studio-background: #f2faff;
+  --studio-ink: #102b3b;
+  --studio-primary: #01598c;
+  --studio-muted: #466579;
+  --studio-accent: #f76926;
+}
+body {
+  margin: 0;
+  background: var(--studio-background);
+  color: var(--studio-ink);
+  font-family: system-ui, sans-serif;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 4rem 1rem; }
+h1 { font-size: 2rem; color: var(--studio-primary); }
+p { line-height: 1.65; margin-top: 1rem; }
+a { color: var(--studio-primary); text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--studio-primary); outline-offset: 4px; }

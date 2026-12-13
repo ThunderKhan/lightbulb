@@ -11,7 +11,7 @@ Lightbulb is a voice-led STEM learning studio: prediction → deterministic expe
 
 ## Project map
 
-- Root package.json / pnpm-lock.yaml, src/app and src/lib: imported application baseline; target is a single Next.js App Router, strict TypeScript, Tailwind v4, AI SDK, Zustand, Zod, Drizzle/PostgreSQL app with Docker.
+- Root package.json / pnpm-lock.yaml, app/ and runtime/: independent active LB-003 candidate. Next.js ignores src/app when root app/ exists; src/ is historical reference only, excluded from TS/lint/Docker. Keep one root Next.js App Router, strict TypeScript, Tailwind v4, AI SDK, Zustand, Zod, Drizzle/PostgreSQL app with Docker. Do not reactivate imported endpoints or assets.
 - frontend/: separate ChampionEffect educational reference, npm/Node24, not an application dependency, not deployed, not authority over Lightbulb branding. Use only cleared generic patterns or independent implementation. Isolate from root type/lint/build scope.
 - .agents/: 219 discovered root skill entrypoints in 22 categories; inspect relevant skill only and keep its code/examples out of production.
 - docs/: approved product/design direction and technical targets; ticket tracker and STATE control work.

@@ -1,0 +1,5 @@
+# Optional host development: publish database only on loopback.
+services:
+  db:
+    ports:
+      - "127.0.0.1:5432:5432"

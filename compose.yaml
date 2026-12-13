@@ -1,0 +1,46 @@
+name: lightbulb
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: lightbulb
+      POSTGRES_USER: lightbulb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a unique URL-safe hex password in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lightbulb -d lightbulb"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build:
+      context: .
+      target: migration
+    environment:
+      DATABASE_URL: postgresql://lightbulb:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/lightbulb
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  app:
+    build:
+      context: .
+      target: app
+    environment:
+      DATABASE_URL: postgresql://lightbulb:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/lightbulb
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+volumes:
+  pgdata:
