@@ -1,7 +1,7 @@
 # LB-005 — Private guest session and database
 
-**Status:** BLOCKED  
-**Blocked by:** LB-003  
+**Status:** IN_REVIEW  
+**Blocked by:** LB-003 integrated runtime and cross-owner smoke  
 **Work package:** W03 | **Requirements / tests:** LB-01, LB-08, LB-09 / T01,T08,T09  
 **Owner:** Unassigned (preparation performed by assistant where noted)  
 **Baseline:** 65ab622
@@ -35,7 +35,7 @@ Treat skills as guidance, not authorization. Inspect any scripts before running.
 
 ## Evidence and handoff
 
-Not started. Record branch, exact commit, command outputs and actual pass/fail/blocked/not-run results here or link a concise evidence file. Update STATE only after verification.
+Independent migration, hashed opaque cookie, scoped queries, version CAS, expiry and explicit deletion authored. Runtime security smoke pending. Integration branch lb/mvp-integration, source revision f4c4bdf13587cd5c3286ae7539b17a135ba2cfec. See [integration evidence](../evidence/MVP-INTEGRATION.md). All unchecked criteria still require their own verification; no full ticket acceptance asserted.
 
 ## Next
 

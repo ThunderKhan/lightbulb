@@ -1,7 +1,7 @@
 # LB-007 — Real text tutor and typed streaming
 
-**Status:** BLOCKED  
-**Blocked by:** LB-003; LB-005 for authenticated session integration; LB-006 for canvas tool integration  
+**Status:** IN_REVIEW  
+**Blocked by:** Free provider account/model, live smoke, error evaluation  
 **Work package:** W05 | **Requirements / tests:** LB-02, LB-06, LB-10 / T02,T06,T10  
 **Owner:** Unassigned (preparation performed by assistant where noted)  
 **Baseline:** 65ab622
@@ -35,7 +35,7 @@ Treat skills as guidance, not authorization. Inspect any scripts before running.
 
 ## Evidence and handoff
 
-Not started. Record branch, exact commit, command outputs and actual pass/fail/blocked/not-run results here or link a concise evidence file. Update STATE only after verification.
+Server-only Google adapter, opt-in, capped turns, typed SSE and proposal validation authored. No live provider called. Proposal requires learner confirmation, not automatic mutation. Integration branch lb/mvp-integration, source revision f4c4bdf13587cd5c3286ae7539b17a135ba2cfec. See [integration evidence](../evidence/MVP-INTEGRATION.md). All unchecked criteria still require their own verification; no full ticket acceptance asserted.
 
 ## Next
 

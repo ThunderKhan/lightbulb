@@ -157,3 +157,8 @@ Build and tests reproducible; actual versions locked. Standalone text/voice path
 | ADR-07 | Docker multi-stage standalone and Compose; managed hosting optional | Reproducibility independent of provider; test real build and target platform. |
 
 Revisit only with evidence; record context/alternatives/consequences. Provider prices/model IDs, original-code permissions, licensing, exact package patches, and account feasibility remain open. Source and methods in [README](README.md); additional references [AI SDK](https://ai-sdk.dev/docs/introduction), [Drizzle](https://orm.drizzle.team/docs/get-started-postgresql), [Google Live](https://ai.google.dev/gemini-api/docs/live), [OWASP output handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/). No claim that future dependencies have been installed or tested.
+
+
+## Integrated candidate decision update
+
+For actual current implementation (not merely target), read [MVP integration evidence](evidence/MVP-INTEGRATION.md). Narrow independent runtime uses one versioned lesson row with JSONB state, owner hash and expiry, validated shared reducer, and server-only Google streaming adapter with explicit confirmation of tool proposals. No full transcript persistence, no graph database, no automatic tool mutation, no native Live or external meeting path. These are deliberate simplifications for P0 and must not be represented as completed original target acceptance. Full data/security/retention review and actual provider tests remain open.

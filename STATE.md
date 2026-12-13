@@ -1,26 +1,26 @@
 # LIGHTBULB — ENGINEERING STATE
 
-**Updated:** 2026-12-13. Preparation baseline `65ab6228e270ea09c393605de77ce16a320c0a5f`. This replaces the accidentally imported VSPH CRM state ledger; historical version remains in Git.
+**Updated:** 2026-12-13 | **Branch:** lb/mvp-integration | **Source candidate:** f4c4bdf13587cd5c3286ae7539b17a135ba2cfec
 
-## Current milestone
+Independent integrated candidate; main remains preparation, LB-003 branch remains earlier foundation. User authorized advancing all P0 slices; none is represented as fully accepted solely because code exists.
 
-LB-003 independent local runtime candidate on lb/LB-003-docker-runtime. Main retains preparation milestone; release and runtime verification pending. [Audit](docs/BASELINE-AUDIT.md) · [Tracker](docs/tickets/README.md) · [Implementation plan](docs/IMPLEMENTATION.md)
-
-| Ticket | State | Next / evidence |
+| Ticket | State | Evidence / remaining |
 | --- | --- | --- |
-| [LB-000](docs/tickets/LB-000-repository-audit.md) | IN_REVIEW | Static inventory recorded; rights/eligibility, local secret/license scan, runtime pending. |
-| [LB-001](docs/tickets/LB-001-agent-engineering-foundation.md) | DONE | Project instructions replaced; verify readback. |
-| [LB-002](docs/tickets/LB-002-ticket-system.md) | DONE | Initial tracker created; verify links/dependencies. |
-| [LB-003](docs/tickets/LB-003-docker-runtime.md) | IN_PROGRESS | Independent runtime candidate authored; [verification](docs/evidence/LB-003.md) blocked by unavailable Docker/pnpm and GitHub DNS in execution environment. |
-| [LB-004](docs/tickets/LB-004-brand-landing.md) | BLOCKED | LB-000 clearance or independent baseline; LB-001; LB-002; LB-003 for integrated runtime acceptance (design can proceed independently) |
-| [LB-005](docs/tickets/LB-005-guest-session.md) | BLOCKED | LB-003 |
-| [LB-006](docs/tickets/LB-006-living-canvas.md) | BLOCKED | LB-003 |
-| [LB-007](docs/tickets/LB-007-ai-tutor.md) | BLOCKED | LB-003; LB-005 for authenticated session integration; LB-006 for canvas tool integration |
+| [LB-000](docs/tickets/LB-000-repository-audit.md) | IN_REVIEW | Distribution/eligibility, full license, dependency and secret review outstanding. |
+| [LB-001](docs/tickets/LB-001-agent-engineering-foundation.md) | DONE | Documentation verified previously. |
+| [LB-002](docs/tickets/LB-002-ticket-system.md) | DONE | Documentation verified previously. |
+| [LB-003](docs/tickets/LB-003-docker-runtime.md) | IN_REVIEW | Docker CI, security and rights gates |
+| [LB-004](docs/tickets/LB-004-brand-landing.md) | IN_REVIEW | Browser review, fonts and rights gate |
+| [LB-005](docs/tickets/LB-005-guest-session.md) | IN_REVIEW | LB-003 integrated runtime and cross-owner smoke |
+| [LB-006](docs/tickets/LB-006-living-canvas.md) | IN_REVIEW | LB-003 runtime, visual and browser checks |
+| [LB-007](docs/tickets/LB-007-ai-tutor.md) | IN_REVIEW | Free provider account/model, live smoke, error evaluation |
+| [LB-008](docs/tickets/LB-008-learning-loop.md) | IN_REVIEW | LB-004–007 acceptance and browser test |
+| [LB-009](docs/tickets/LB-009-voice-bulb.md) | IN_REVIEW | Real browser STT/TTS and interruption tests |
+| [LB-010](docs/tickets/LB-010-knowledge-recap.md) | IN_REVIEW | Database and browser verification |
+| [LB-011](docs/tickets/LB-011-release-verification.md) | IN_PROGRESS | LB-000, LB-003–010 acceptance |
+| [LB-012](docs/tickets/LB-012-optional-integrations.md) | BACKLOG | LB-011; independent capability and consent gates |
+| [LB-013](docs/tickets/LB-013-submission.md) | BLOCKED | LB-000 and LB-011 |
 
-LB-003 now uses fresh root app/ and runtime/ without importing legacy src/ or frontend/. LB-000 remains open for distribution/eligibility, dependency security and full scanning. LB-004 original brand design can be explored independently; integration waits for safe runtime. LB-005/006 parallel after LB-003; LB-007 integration needs both.
+## Evidence
 
-## Evidence status
-
-Verified source inspection via GitHub at baseline: root manifest and configuration, frontend reference README, legacy instructions, recursive tree, 12 route paths, selected route bodies and sandbox code. 219 root skill entrypoints in 22 categories; inventory only, not exhaustive security/content review. Read to-tickets, verification-before-completion, writing-plans and writing-for-agents for this preparation (writing-plans reviewed in sections); entry-point-analyzer inspected but primarily blockchain-focused, not used as a TS audit method. No local execution, secret scan, package audit, Docker, browser test, API call, full security review or independent review. No product feature marked complete. Public release and third-party reuse remain blocked until rights and security gates are met.
-
-Next: execute LB-003 local checks and resolve remaining distribution/eligibility gates. See audit for commands and limitations. Keep current state and ticket status synchronized; no inferred progress.
+[Integrated verification record](docs/evidence/MVP-INTEGRATION.md) · [CI run 49117847435](https://github.com/ThunderKhan/lightbulb/actions/runs/49117847435). Seven focused local tests executed against exact Git blobs, strict pure module typecheck passed. CI frozen install, runtime tests and full check passed at last inspection; Docker and endpoint/persistence steps not yet confirmed. Real AI, browser voice, visual/accessibility, release security and organizer permission unverified. No deployment or submission. P1 optional integrations not started.

@@ -1,7 +1,7 @@
 # LB-006 — Deterministic Living Canvas vertical slice
 
-**Status:** BLOCKED  
-**Blocked by:** LB-003  
+**Status:** IN_REVIEW  
+**Blocked by:** LB-003 runtime, visual and browser checks  
 **Work package:** W04 | **Requirements / tests:** LB-06, LB-11 / T06,T11  
 **Owner:** Unassigned (preparation performed by assistant where noted)  
 **Baseline:** 65ab622
@@ -34,7 +34,7 @@ Treat skills as guidance, not authorization. Inspect any scripts before running.
 
 ## Evidence and handoff
 
-Not started. Record branch, exact commit, command outputs and actual pass/fail/blocked/not-run results here or link a concise evidence file. Update STATE only after verification.
+Both math engines and shared parameter bounds/controls authored; exact source golden fixtures pass. UI and tool integration await browser/live provider verification. Integration branch lb/mvp-integration, source revision f4c4bdf13587cd5c3286ae7539b17a135ba2cfec. See [integration evidence](../evidence/MVP-INTEGRATION.md). All unchecked criteria still require their own verification; no full ticket acceptance asserted.
 
 ## Next
 

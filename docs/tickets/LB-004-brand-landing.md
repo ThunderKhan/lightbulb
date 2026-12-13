@@ -1,7 +1,7 @@
 # LB-004 — Original identity and landing experience
 
-**Status:** BLOCKED  
-**Blocked by:** LB-000 clearance or independent baseline; LB-001; LB-002; LB-003 for integrated runtime acceptance (design can proceed independently)  
+**Status:** IN_REVIEW  
+**Blocked by:** Browser review, fonts and rights gate  
 **Work package:** W02 + landing portion of W07 | **Requirements / tests:** LB-01, LB-04, LB-11 / T01,T04,T11  
 **Owner:** Unassigned (preparation performed by assistant where noted)  
 **Baseline:** 65ab622
@@ -42,7 +42,7 @@ Treat skills as guidance, not authorization. Inspect any scripts before running.
 
 ## Evidence and handoff
 
-Not started. Record branch, exact commit, command outputs and actual pass/fail/blocked/not-run results here or link a concise evidence file. Update STATE only after verification.
+Original SVG mark, orange bulb, Ocean/Mist/Orange palette, responsive landing and start route authored. System font fallback; final specified fonts and visual validation pending. Integration branch lb/mvp-integration, source revision f4c4bdf13587cd5c3286ae7539b17a135ba2cfec. See [integration evidence](../evidence/MVP-INTEGRATION.md). All unchecked criteria still require their own verification; no full ticket acceptance asserted.
 
 ## Next
 

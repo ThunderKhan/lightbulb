@@ -1,25 +1,28 @@
-# Lightbulb
+# Lightbulb — Make it click.
 
-Local development candidate for a voice-led STEM learning studio. See [project documents](docs/README.md), [design system](docs/DESIGN.md) and [state](STATE.md). LB-003 is not a finished tutor. It introduces a clean, independent root App Router runtime with health and PostgreSQL readiness. The historical imported src/ and frontend/ trees are isolated reference material; no code or media from them is used by the active runtime. Attribution and unresolved rights: [audit](docs/BASELINE-AUDIT.md). No public deployment or contest submission until clearance and verification.
+Independent MVP candidate: two guided interactive STEM lessons, prediction → experiment → explanation → transfer, private guest recap, optional live Google AI text and browser speech. See [status](STATE.md), [design](docs/DESIGN.md) and [evidence](docs/evidence/MVP-INTEGRATION.md). Guided experiments do not require an AI key. Actual provider and browser acceptance pending. The historical imported src/ and frontend/ trees are isolated references, not active runtime dependencies; see [provenance audit](docs/BASELINE-AUDIT.md). No public deployment/submission until rights, dependency/security and release gates are met.
 
-## Local-only Docker candidate
+## Start locally (Docker Compose v2, Node 22 for smoke)
 
-Requires Docker Compose v2, Node 22 for host smoke tests, pnpm 10.29.3 for host development. Docker uses the existing dependency lock as a provisional baseline; dependency review and security patching are outstanding.
-
-PowerShell:
+PowerShell from repository root. Preserve any existing .env; add POSTGRES_PASSWORD (unique URL-safe random hex) and use APP_ORIGIN=http://127.0.0.1:3000. Do not put actual credentials in Git.
 
 ```powershell
-Copy-Item .env.example .env
-# Set POSTGRES_PASSWORD in .env to a unique random hex string.
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# Edit .env and fill POSTGRES_PASSWORD; keep LIGHTBULB_AI_ENABLED=false initially.
 docker compose config --quiet
 docker compose up --build -d
 docker compose ps -a
-docker compose logs --tail 100 app migrate
-Invoke-RestMethod http://127.0.0.1:3000/api/health
 Invoke-RestMethod http://127.0.0.1:3000/api/ready
 node runtime/smoke.mjs
+node runtime/smoke-lessons.mjs
 ```
 
-Wait for migration exit 0 and app healthy before smoke. Stop with docker compose down; named volume persists. Do not use down -v against existing data. No AI credentials are required.
+Open http://127.0.0.1:3000 (origin must match configuration). Wait for migration exit 0 and app healthy. Two lessons available, adult consent required. Session URL can be re-opened with same cookie. No media stored. Delete from classroom; expired rows inaccessible and cleaned on new lesson creation or explicitly via docker compose run --rm migrate node runtime/cleanup.mjs. Stop with docker compose down; named DB volume persists. Never use down -v on data you intend to retain. Use an isolated local DB.
 
-Host fallback: docker compose -f compose.yaml -f compose.dev.yaml up -d db; docker compose run --rm migrate after DB healthy; configure DATABASE_URL in .env with localhost and same password; pnpm install --frozen-lockfile --ignore-scripts; pnpm check; pnpm dev. Use a disposable local DB only. The old drizzle/ migrations are not applied; generation is deferred to LB-005. See [deployment](docs/DEPLOYMENT.md) for full verification and failure recovery.
+## Optional live AI
+
+Only after verifying free quota and provider privacy terms, set GOOGLE_GENERATIVE_AI_API_KEY, LIGHTBULB_TEXT_MODEL (actual account-tested model), LIGHTBULB_AI_ENABLED=true in .env; recreate app with docker compose up -d app. No paid fallback; per-session 20 turns and local 30/hour process cap; no guarantee that a billed account is free. Explicit learner consent; browser voice availability varies. No meetings/native Live. Without a key, guided experiment still works and AI endpoint explains unavailable state. Never commit the key.
+
+## Verification
+
+pnpm install --frozen-lockfile --ignore-scripts; pnpm check; pnpm test:runtime; pnpm build (host), plus Docker smoke commands above. [GitHub Actions](https://github.com/ThunderKhan/lightbulb/actions/runs/49117847435) tests local-only environment. Host fallback: docker compose -f compose.yaml -f compose.dev.yaml up -d db; run migration after DB healthy; configure DATABASE_URL in .env with loopback and same password; pnpm dev. Only use the independent runtime/migrations. See [deployment](docs/DEPLOYMENT.md).

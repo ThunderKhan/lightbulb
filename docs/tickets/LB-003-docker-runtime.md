@@ -1,7 +1,7 @@
 # LB-003 — Safe Docker and runtime foundation
 
-**Status:** IN_PROGRESS (implementation candidate, verification blocked)  
-**Blocked by:** runtime verification, dependency security, LB-000 distribution/eligibility clearance for release. Independent runtime entrypoint selected; no imported source/asset reuse in candidate. LB-001/002 DONE.  
+**Status:** IN_REVIEW  
+**Blocked by:** Docker CI, security and rights gates  
 **Work package:** W01 | **Requirements / tests:** LB-09, LB-10, LB-12 / T09,T10,T12  
 **Owner:** Unassigned (preparation performed by assistant where noted)  
 **Baseline:** 65ab622
@@ -35,7 +35,7 @@ Treat skills as guidance, not authorization. Inspect any scripts before running.
 
 ## Evidence and handoff
 
-Candidate branch lb/LB-003-docker-runtime. See [LB-003 evidence](../evidence/LB-003.md). Static design and source checks only; full acceptance unchecked until actual runtime and negative tests. Main unchanged; no deployment.
+Docker, independent entrypoint and two migrations authored. Frozen install, lint, full typecheck and runtime tests succeeded on integration CI; Docker smoke still pending. Integration branch lb/mvp-integration, source revision f4c4bdf13587cd5c3286ae7539b17a135ba2cfec. See [integration evidence](../evidence/MVP-INTEGRATION.md). All unchecked criteria still require their own verification; no full ticket acceptance asserted.
 
 ## Next
 
