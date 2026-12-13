@@ -1,6 +1,6 @@
 # LIGHTBULB — IMPLEMENTATION PLAN
 
-**Status:** Planned, no code changed. Work packages are proposals, not completed tickets. See [MVP](MVP.md), [PRD](PRD.md), [TRD](TRD.md), [UI-UX](UI-UX.md), [DEPLOYMENT](DEPLOYMENT.md), [EVALUATION](EVALUATION.md).
+**Status:** Planned, no application code changed. Work packages describe the full roadmap. The [ticket tracker](tickets/README.md) now refines the first packages into LB-000–007; [STATE](../STATE.md) is current status. Later W06–W12 remain to be ticketed, except LB-004 covers the landing portion of W07. See [MVP](MVP.md), [PRD](PRD.md), [TRD](TRD.md), [UI-UX](UI-UX.md), [DEPLOYMENT](DEPLOYMENT.md), [EVALUATION](EVALUATION.md).
 
 ## Dependency order
 

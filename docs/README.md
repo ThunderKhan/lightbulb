@@ -2,7 +2,7 @@
 
 **Baseline:** 2026-12-13 | Revision 0.1 | Planned, not implemented.
 
-Read in this order before changing the application.
+Read in this order before changing the application. Active agent entrypoint: [AGENTS.md](../AGENTS.md); [ENGINEERING.md](../ENGINEERING.md); [STATE.md](../STATE.md).
 
 | File | Purpose / authority |
 | --- | --- |
@@ -16,6 +16,8 @@ Read in this order before changing the application.
 | [EVALUATION.md](EVALUATION.md) | Test strategy, AI evaluation fixtures, evidence and release gates. |
 | [IMPLEMENTATION.md](IMPLEMENTATION.md) | Dependency-ordered delivery work packages and risk register. |
 | [SUBMISSION.md](SUBMISSION.md) | Organizer-required deliverables and evidence checklist. |
+| [BASELINE-AUDIT.md](BASELINE-AUDIT.md) | Initial static audit, provenance, runtime and security blockers. |
+| [tickets/README.md](tickets/README.md) | Active Markdown tracker, LB-000 through LB-007. |
 
 ## Rules of interpretation
 
